@@ -98,6 +98,8 @@ const HOTLIST = hotList();
 const symUrl = e => `/dream/${enc(e.k)}.html`;
 const catUrl = c => `/dream/category-${c}.html`;
 
+const ADSENSE = `<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5633189368787002" crossorigin="anonymous"></script>`;
+
 const ANALYTICS = `<!-- 统计埋点占位（等站点 ID 下发后启用，勿填假 ID）：
   GA4: 将 G-XXXXXXXXXX 换成真实测量 ID 后取消注释，并同步在 _headers 的 CSP 中
        为 script-src/connect-src 增加 https://www.googletagmanager.com https://www.google-analytics.com
@@ -161,6 +163,7 @@ function head({ title, desc, canonical, ld }) {
 <link rel="stylesheet" href="/style.css">
 ${PAGE_CSS}
 <script type="application/ld+json">${JSON.stringify(ld)}</script>
+${ADSENSE}
 ${ANALYTICS}
 </head>
 <body>
@@ -177,7 +180,7 @@ const FOOT = `</main>
 <footer>
   <p>本站内容为传统民俗解梦说法与心理学象征理论的<b>文化娱乐参考</b>，不构成任何医学、心理、投资、法律或人生决策建议。</p>
   <p>梦是大脑整理记忆与情绪的方式，它提示状态，不预告命运——真正决定走向的是你醒着时做的事。</p>
-  <p class="cr">周公解梦 · <a href="/" style="color:inherit">在线解梦</a> · <a href="/dream/" style="color:inherit">解梦大全</a></p>
+  <p class="cr">周公解梦 · <a href="/" style="color:inherit">在线解梦</a> · <a href="/dream/" style="color:inherit">解梦大全</a> · <a href="/about.html" style="color:inherit">关于本站</a> · <a href="/privacy.html" style="color:inherit">隐私政策</a> · <a href="/contact.html" style="color:inherit">联系我们</a></p>
 </footer>
 </body>
 </html>
@@ -322,6 +325,9 @@ console.log(`梦象页 ${entries.length} + 分类页 ${Object.keys(CATS).length}
 const urls = [
   [`${SITE}/`, '1.0', 'weekly'],
   [`${SITE}/dream/`, '0.9', 'weekly'],
+  [`${SITE}/about.html`, '0.5', 'monthly'],
+  [`${SITE}/privacy.html`, '0.3', 'monthly'],
+  [`${SITE}/contact.html`, '0.3', 'monthly'],
   ...Object.keys(CATS).map(c => [SITE + catUrl(c), '0.7', 'monthly']),
   ...entries.map(e => [SITE + symUrl(e), '0.6', 'monthly']),
 ];
