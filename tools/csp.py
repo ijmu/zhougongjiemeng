@@ -49,7 +49,7 @@ def main():
         print('✗ _headers 里找不到 script-src')
         return 1
     cur = m.group(1).strip()
-    want = "'self' " + ' '.join("'%s'" % h for h in hashes)
+    want = "'self' " + ' '.join("'%s'" % h for h in hashes) + ' https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.doubleclick.net'
     if cur == want:
         print('✓ CSP 已一致，无需修改')
         return 1 if check else 0

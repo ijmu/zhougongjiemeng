@@ -94,7 +94,7 @@ def build():
 
     html = files['index.html'].decode('utf-8')
     hashes = inline_hashes(html)
-    script_src = "'self' " + ' '.join("'%s'" % h for h in hashes)
+    script_src = "'self' " + ' '.join("'%s'" % h for h in hashes) + ' https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.doubleclick.net'
     print('  内联脚本哈希: ' + (', '.join(hashes) or '（无）'))
 
     # 打包成 {path: [contentType, cacheControl, base64]}
@@ -181,8 +181,8 @@ def deploy(path):
 
 WORKER_TMPL = r'''/* 自动生成，勿手改 —— 源 web/ + tools/build-worker.py */
 const ASSETS = __ASSETS__;
-const CSP = "default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; "
-  + "script-src __CSP_SCRIPT__; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'self'";
+const CSP = "default-src 'self'; img-src 'self' data: blob: https://*.googlesyndication.com https://*.doubleclick.net https://*.google.com; style-src 'self' 'unsafe-inline'; "
+  + "script-src __CSP_SCRIPT__; connect-src 'self' https://*.googlesyndication.com https://*.doubleclick.net https://*.google.com; frame-src https://googleads.g.doubleclick.net https://*.googlesyndication.com; base-uri 'none'; form-action 'none'; frame-ancestors 'self'";
 
 // base64 → Uint8Array（Worker 无 atob 的 Node 版，用原生 atob + 手写解码）
 const CACHE = new Map();
