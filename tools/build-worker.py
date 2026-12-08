@@ -64,7 +64,9 @@ CACHE = {
 def collect():
     files = {}
     for dirpath, dirnames, names in os.walk(WEB):
-        dirnames[:] = [d for d in dirnames if not d.startswith('.')]
+        # dream/ 是 Pages 直供的静态长尾页（1058 页）：Worker 只做跳转与 API，
+        # 不内联它们，避免脚本体积膨胀（Pages 侧由 git 集成直接发布 web/）
+        dirnames[:] = [d for d in dirnames if not d.startswith('.') and d != 'dream']
         for n in names:
             if n.startswith('.') or n in SKIP:
                 continue

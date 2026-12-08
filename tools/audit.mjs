@@ -46,12 +46,14 @@ for (const [rel, text] of Object.entries(all)) {
     const t = ref.startsWith('/') ? ref.slice(1)
       : (isJs && !moduleStyle) ? ref
       : normalize(join(dirname(rel), ref)).replace(/\\/g, '/');
+    // percent-encoded 引用（如中文 slug 的 dream/%E8%9B%87.html）：浏览器与 Pages 均按解码后路径落文件
+    let tDec = t; try { tDec = decodeURIComponent(t); } catch { /* 非法编码按原文查 */ }
     if (t.startsWith('data/')) {
       // 语料：检查 web/data 下是否存在（build 后）
       const dir = join(WEB, 'data');
       if (!existsSync(dir)) { W(`${rel} → ${t}  （web/data 尚未构建，先跑 build.mjs）`); continue; }
     }
-    if (!existsSync(join(WEB, t))) missing.push(`${rel} → ${t}`);
+    if (!existsSync(join(WEB, tDec))) missing.push(`${rel} → ${t}`);
   }
 }
 if (missing.length) missing.forEach(m => E('悬空引用 ' + m)); else OK('所有本地资源引用均存在');

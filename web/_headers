@@ -23,6 +23,9 @@
 /data/*
   Cache-Control: public, max-age=3600
 
+/dream/*
+  Cache-Control: public, max-age=3600
+
 /style.css
   Cache-Control: public, max-age=300
 
