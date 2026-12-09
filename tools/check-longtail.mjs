@@ -27,7 +27,7 @@ for (const k of samples) {
     ['相关梦象', '相关梦象段'],
     ['文化娱乐参考', '合规声明'],
     ['/?q=', 'AI 入口'],
-    ['统计埋点占位', '统计占位'],
+    ['统计埋点（未启用', '统计埋点'],
     ['class="verdict-card"', '首屏结论卡'],
     ['class="toc"', '吸顶目录'],
     ['id="scenarios"', '情境锚点'],
@@ -78,7 +78,7 @@ else ok(`内链全量 ${linkTotal} 条无断链（覆盖 ${pagesToCheck.length} 
 const sm = readFileSync(join(WEB, 'sitemap.xml'), 'utf8');
 const locs = [...sm.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]);
 const dreamFiles = readdirSync(DREAM).filter(f => f.endsWith('.html')).length;
-const staticPages = ['about.html', 'privacy.html', 'contact.html'].filter(f => existsSync(join(WEB, f))).length;
+const staticPages = ['about.html', 'privacy.html', 'contact.html', 'terms.html'].filter(f => existsSync(join(WEB, f))).length;
 const expected = 1 + dreamFiles + staticPages; /* 首页 + dream 全部页 + 合规静态页 */
 if (locs.length !== expected) bad(`sitemap ${locs.length} 条 ≠ 期望 ${expected}（首页1 + dream ${dreamFiles} + 静态 ${staticPages}）`);
 else ok(`sitemap ${locs.length} 条 = 首页 1 + dream 页 ${dreamFiles} + 静态页 ${staticPages}`);

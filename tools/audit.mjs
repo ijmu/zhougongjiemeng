@@ -208,7 +208,8 @@ if (/\/api\/ai-dream/.test(app)) {
   for (const [name, text] of Object.entries(seo)) {
     const hosts = [...text.matchAll(/https?:\/\/([a-z0-9.-]+)/gi)].map(m => m[1].toLowerCase());
     // 只盯我们自己的托管域族（pages.dev / workers.dev），schema 命名空间等无关域名不误报
-    const strangers = [...new Set(hosts.filter(h => /pages\.dev$|workers\.dev$|\.us\.ci$/.test(h) && h !== 'useai.us.ci'))];
+    // laicai.us.ci 为姊妹站（号码吉凶）互链域，白名单放行（2026-12-09 互链上线）
+    const strangers = [...new Set(hosts.filter(h => /pages\.dev$|workers\.dev$|\.us\.ci$/.test(h) && h !== 'useai.us.ci' && h !== 'laicai.us.ci'))];
     okNote(strangers.length === 0,
       strangers.length === 0
         ? `${name} 自指域名一致（${hosts.length} 处绝对 URL）`

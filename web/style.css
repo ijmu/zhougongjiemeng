@@ -52,10 +52,14 @@ b,strong{font-weight:650}
 .top{position:relative;z-index:1;text-align:center;padding:38px 16px 22px}
 .mark{font-size:38px;line-height:1;display:inline-block;
   filter:drop-shadow(0 0 20px rgba(220,184,122,.5))}
-.top h1{margin:12px 0 0;font-family:var(--ffs);font-size:clamp(32px,9vw,40px);font-weight:700;
+.top .brand{display:block;text-decoration:none}
+.top .brand-name{display:block;margin:12px 0 0;font-family:var(--ffs);font-size:clamp(32px,9vw,40px);font-weight:700;
   letter-spacing:.2em;text-indent:.2em;color:var(--gold2);
   text-shadow:0 2px 22px rgba(220,184,122,.26)}
 .top .tag{margin:8px 0 0;font-size:11.5px;color:var(--dim);letter-spacing:.3em;text-indent:.3em}
+.top-nav{display:flex;gap:6px 18px;justify-content:center;flex-wrap:wrap;margin-top:12px;font-size:13.5px}
+.top-nav a{color:var(--dim);text-decoration:none;padding:6px 2px;white-space:nowrap}
+.top-nav a:hover{color:var(--jade2)}
 
 main{position:relative;z-index:1;max-width:660px;margin:0 auto;padding:0 14px}
 

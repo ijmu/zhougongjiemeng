@@ -13,7 +13,8 @@ const ok = (c, m) => { if (c) console.log('  ✓ ' + m); else { fail++; console.
 
 if (!existsSync(DIR)) { console.error('✗ 缺少 data/'); process.exit(1); }
 const ENTRIES = [];
-for (const f of readdirSync(DIR).filter(x => x.endsWith('.json')).sort()) {
+/* `_` 前缀为非语料数据文件（如 _head-premium.json 精选解读），与 gen-longtail 同口径排除 */
+for (const f of readdirSync(DIR).filter(x => x.endsWith('.json') && !x.startsWith('_')).sort()) {
   const arr = JSON.parse(readFileSync(join(DIR, f), 'utf8'));
   ENTRIES.push(...arr);
 }
