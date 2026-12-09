@@ -347,6 +347,24 @@ const PAGE_CSS = `<style>
 .premium-links{font-size:14.5px;line-height:1.9}
 .sister-note{font-size:14.5px;line-height:1.85;color:var(--dim)}
 .sister-note a{color:var(--jade2)}
+.emo-row{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:0 0 14px}
+.emo-h{grid-column:1/-1;font-size:12px;letter-spacing:.18em;color:var(--dim2);margin:0}
+.emo-cell{display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 4px;border:1px solid var(--line);border-radius:var(--rs);background:var(--card2);color:var(--txt);text-decoration:none;min-height:56px;justify-content:center}
+.emo-cell:hover{border-color:var(--jaded);color:var(--jade2)}
+.emo-cell .emo-name{font-family:var(--ffs);font-size:16px;font-weight:700;white-space:nowrap}
+.emo-cell .emo-sub{font-size:11px;color:var(--dim2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.emo-cell.emo-miss{opacity:.55}
+.notmean{margin:0 0 18px;padding:13px 15px;border:1px dashed var(--line2);border-radius:var(--rs);background:rgba(127,216,196,.04)}
+.notmean h2{border:0!important;padding-top:0!important;margin:0 0 7px!important;font-size:16px!important}
+.notmean p{margin:0!important;font-size:14.5px;color:var(--dim)}
+.q-cards{list-style:none;counter-reset:q;padding:0;margin:0 0 6px;display:grid;gap:9px}
+.q-cards li{counter-increment:q;padding:12px 14px 12px 46px;position:relative;background:var(--card2);border:1px solid var(--line);border-radius:var(--rs);font-size:15.5px;line-height:1.75}
+.q-cards li::before{content:counter(q);position:absolute;left:12px;top:11px;width:24px;height:24px;border-radius:50%;background:rgba(220,184,122,.14);color:var(--gold2);font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center}
+.sc-list li{scroll-margin-top:64px}
+.sc-sub{display:inline-block;margin-top:6px;font-size:13.5px}
+.grade-table{width:100%;border-collapse:collapse;margin:0 0 14px;font-size:14.5px}
+.grade-table th,.grade-table td{border:1px solid var(--line);padding:8px 10px;text-align:left;line-height:1.65}
+.grade-table th{color:var(--gold2);font-family:var(--ffs);white-space:nowrap}
 </style>`;
 
 const SEARCH_BOX = `<div class="dream-search" role="search">
@@ -414,7 +432,7 @@ const FOOT = `</main>
 <footer>
   <p>本站内容为传统民俗解梦说法与心理学象征理论的<b>文化娱乐参考</b>，不构成任何医学、心理、投资、法律或人生决策建议。</p>
   <p>梦是大脑整理记忆与情绪的方式，它提示状态，不预告命运——真正决定走向的是你醒着时做的事。</p>
-  <p class="cr">周公解梦 · <a href="/" style="color:inherit">在线解梦</a> · <a href="/dream/" style="color:inherit">解梦大全</a> · <a href="/about" style="color:inherit">关于本站</a> · <a href="/privacy" style="color:inherit">隐私政策</a> · <a href="/contact" style="color:inherit">联系我们</a> · <a href="/terms" style="color:inherit">使用条款</a> · 姊妹站 <a href="${SISTER.url}" rel="noopener" style="color:inherit">号码吉凶</a></p>
+  <p class="cr">周公解梦 · <a href="/" style="color:inherit">在线解梦</a> · <a href="/dream/" style="color:inherit">解梦大全</a> · <a href="/dream/%E8%AF%BB%E6%A2%A6%E6%96%B9%E6%B3%95" style="color:inherit">读梦方法</a> · <a href="/about" style="color:inherit">关于本站</a> · <a href="/privacy" style="color:inherit">隐私政策</a> · <a href="/contact" style="color:inherit">联系我们</a> · <a href="/terms" style="color:inherit">使用条款</a> · 姊妹站 <a href="${SISTER.url}" rel="noopener" style="color:inherit">号码吉凶</a></p>
 </footer>
 </body>
 </html>
@@ -548,6 +566,130 @@ function scenarioLabel(v) {
   if (p > c) return '倾向吉';
   return '平稳';
 }
+
+/* ---------- 同行研究 P0/P1（2026-12-10）：情绪四格 / 不意味着什么 / 自问三题 / 情境子页 / 支柱页 ----------
+ * 依据 research_notes/peer-design-study-dream-20261210.md §5。口径不变：民俗倾向、不保证结果。
+ * 情绪打标与 SC_LABEL 同构：按情境名（权重 3）+ 断语描述部（「宜/忌」之前）关键词归类，
+ * 再叠加吉凶标签的弱先验；页面上明示为本站归类。 */
+const EMO_DEFS = [
+  ['fear', '怕', '梦里发紧、想躲'],
+  ['curiosity', '好奇', '想看清、想靠近'],
+  ['calm', '平静', '不慌、甚至舒坦'],
+  ['disgust', '厌恶', '别扭、想避开'],
+];
+const EMO_WORDS = {
+  fear: ['怕', '恐', '惧', '吓', '惊', '逃', '躲', '追', '咬', '攻', '险', '警', '防', '避', '忌', '慎', '忧', '凶', '死', '杀', '打', '缠', '困', '压', '威胁', '紧张', '焦虑', '心慌', '害怕', '攻击', '危险', '不安', '慌', '急', '伤', '痛', '病', '失', '丢', '坏', '破', '翻', '爆', '灭', '找不到', '来不及', '不会', '没有底', '挡路', '对峙', '索', '绕屋', '床边', '追赶', '失血', '爆胎', '翻覆', '疾驰', '不由己', '去世', '复活', '开口'],
+  disgust: ['厌', '脏', '臭', '恶心', '嫌', '秽', '污', '腐', '烂', '排斥', '反感', '难受', '别扭', '杂音', '乱窜', '琐事', '搅乱', '烦', '恼', '堵', '卡', '滞', '耗', '损', '拖', '污损', '残缺', '浑', '抓伤', '捉', '不止', '狂吠', '差错', '取消', '不便', '松动', '拔', '血迹', '沾', '滑走', '不去', '索物', '同桌', '共食', '穿衣', '料理'],
+  curiosity: ['好奇', '看', '望', '发现', '探索', '靠近', '亲近', '观察', '打量', '试探', '机会', '新的人', '悄悄', '更新', '新版本', '蜕', '身份', '看看', '瞧', '看见', '遇见', '陌生', '奇', '变', '长出', '跃', '游', '玩', '入怀', '进家门', '成串', '捡到', '数', '寻', '潜入', '腾云', '骑', '随', '远行', '迎人', '摇尾', '游跃', '跃出', '答错'],
+  calm: ['平', '安', '稳', '静', '顺', '喜', '得', '成', '利', '好', '祥', '舒', '轻', '散', '解', '向好', '翻篇', '收尾', '自然', '稳妥', '以礼', '过渡期', '轻了', '办完', '安卧', '无声', '顺利', '通过', '有把握', '圆满', '成礼', '热闹', '安然', '心喜', '生产', '坦途', '落地', '很高', '很顺', '活鱼', '捕鱼', '大鱼', '鲜红', '输血'],
+};
+const EMO_BIAS = { '需留意': ['fear', 1], '倾向吉': ['calm', 1], '吉中带慎': ['curiosity', 1], '平稳': ['calm', 0] };
+function scenarioEmotion(s, label) {
+  const head = String(s.v).split(/宜|忌/)[0];
+  const scores = {};
+  for (const [k, words] of Object.entries(EMO_WORDS)) {
+    const nameText = k === 'calm' ? s.s.replace(/不安/g, '') : s.s;
+    const headText = k === 'calm' ? head.replace(/不安/g, '') : head;
+    scores[k] = words.filter(w => nameText.includes(w)).length * 3 + words.filter(w => headText.includes(w)).length;
+  }
+  const [bk, bv] = EMO_BIAS[label] || ['calm', 0];
+  scores[bk] += bv;
+  const order = ['fear', 'disgust', 'curiosity', 'calm'];
+  return order.sort((a, b) => scores[b] - scores[a] || order.indexOf(a) - order.indexOf(b))[0];
+}
+const emoName = k => (EMO_DEFS.find(d => d[0] === k) || [])[1] || k;
+
+/* 「这个梦不意味着什么」：按类别生成 2–3 句，结论卡下方固定段（合规口径前移） */
+const NOTMEAN_CAT = {
+  animal: '动物意象在梦书里多是外力的化身，它出现不代表现实里真有某股力量要对你不利。',
+  person: '梦里出现某个人，不代表那个人心里在想什么，更不代表你们之间将要发生什么。',
+  body: '身体类梦象不构成健康判断：它至多提示你留意作息与疲惫，身体确有不适请就医，不要拿梦对号。',
+  nature: '天象自然类梦象说的是大势与时机感，不对应某一天的具体天气或事件。',
+  plant: '植物类梦象读的是长势与阶段感，不对应某件具体事务的成败时点。',
+  object: '器物类梦象多是具体事务的直译，它提示你检查凭藉是否顺手，不预告财物的得失。',
+  place: '场所类梦象是处境的容器，它帮你认出自己待在哪个场域里，不预告搬迁或去留。',
+  action: '行为类梦象照的是做事状态，它不预告某件事的结果，只放大你推进时的手感。',
+  event: '人生事件类梦象多是大脑为变化做的预演，它不预告事件本身，只照出期待与顾虑。',
+  emotion: '情绪类梦象不主外事：它把白天压下去的感受放大，不代表那份感受的来源会如何发展。',
+  spirit: '鬼神类梦象在象征理论里多读作未知与敬畏的投射，它不预告任何超自然事件，不必当真。',
+  misc: '这类梦象不套模板，它多半是某件具体心事的化名，不预告心事之外的任何事。',
+};
+function notMeanSection(e) {
+  const cat = NOTMEAN_CAT[e.c] || NOTMEAN_CAT.misc;
+  const body = pick([
+    `梦见「${e.k}」不预告具体的人事走向：梦书给的是倾向与对照框架，不是预言。${cat}不同版本梦书对同一意象的说法并不完全一致，本站把分歧并列呈现，不替你下定论。`,
+    `先说清边界：这个梦不预告某个人会怎样、某件事会如何收场。${cat}传统说法内部亦有分歧——同一意象在不同梦书里读法不同，本站并列呈现，由你对照自己的处境取舍。`,
+    `「${e.k}」这个梦不意味着结果已经定好：梦提示状态，不预告命运。${cat}梦书版本之间对它的说法有出入，本站不盖章、不打包票，只把几种读法摆开供你对照。`,
+  ], htag(e, 'notmean'));
+  return `<section class="notmean" id="notmean">
+    <h2>这个梦不意味着什么</h2>
+    <p>${esc(body)}</p>
+  </section>`;
+}
+
+/* 自问三题：由情绪、预兆维度（tg）与情境派生，编号卡置于情境分述之前 */
+const TG_Q = {
+  '财运': '最近一周与钱有关的决定里，哪一笔最让你纠结？梦里的得失感，多半就是那份纠结的形状。',
+  '事业': '手头正在推进的那件事卡在哪一步？梦里的顺与堵，往往就是你对进度的真实体感。',
+  '感情': '最近与某个人的距离是靠近了还是疏远了？梦里的温度，多半对应你对这段关系的真实感受。',
+  '健康': '最近睡得够吗、累在哪儿？身体类线索只作起居提醒，确有不适请就医，不拿梦作判断。',
+  '人际': '最近哪次往来、哪句话让你记到了现在？梦里的人与事，常是那次往来的回放。',
+  '心绪': '醒来先给心情打个分：几分安、几分躁？这份情绪白天出现过吗，在哪个场合？',
+  '出行': '若近期有出行安排，你对这趟行程的期待与顾虑各是什么？梦放大的多半是其中一头。',
+  '学业': '正在攻坚的那门功课或那场考试，你最没底的是哪一块？梦里的卡点常对应复习的卡点。',
+};
+function selfAskCards(e) {
+  const tg = (e.tg || []).filter(t => TG_Q[t]);
+  const q2 = tg.length ? TG_Q[tg[0]] : '回想最近一周：哪件事在你心里占的位置最重？梦的线索往往就落在那里。';
+  const qs = [
+    pick([
+      `醒来时最先涌上来的感受是什么——怕、好奇、平静还是厌恶？先认感受，再点上方情绪行，跳到与你感受最贴的那条情境。`,
+      `先别查吉凶，先认感受：这个梦留给你的主要是怕、好奇、平静还是厌恶？认准了，上方情绪行会带你去对应的情境段。`,
+    ], htag(e, 'q1')),
+    q2,
+    pick([
+      `你的梦与「${e.sc[0].s}」「${e.sc[e.sc.length - 1].s}」哪一条画面更像？对不上的细节是什么——细节对不上的地方，正是读法要打折的地方。`,
+      `把梦里的画面与${e.sc.length}条情境逐条比：最像的是哪一条，最不像的细节又是什么？先定位，再下结论。`,
+    ], htag(e, 'q3')),
+  ];
+  return `<h2 id="selfask">醒后自问三题</h2>
+  <ol class="q-cards">
+${qs.map(q => `    <li>${esc(q)}</li>`).join('\n')}
+  </ol>`;
+}
+
+/* 情境子页选批：按搜索意图打分（情境名中的高意图词 + 热门主键 + 断语完整度），
+ * 每主键至多 3 条、首批 120 条；清单落 tools/peer-subpages.json 可复现。
+ * 扩批门控：上线 14 天后看 Search Console 子页收录率，达标再扩批，未收录不扩（写进支柱页与 PR）。 */
+const INTENT_WORDS = [['被', 3], ['咬', 3], ['追', 3], ['缠', 3], ['掉', 3], ['血', 3], ['考试', 3], ['怀孕', 3], ['死', 2], ['杀', 2], ['打', 2], ['伤', 2], ['病', 2], ['哭', 2], ['飞', 2], ['结婚', 2], ['钱', 2], ['鬼', 2], ['失', 2], ['丢', 2], ['坏', 2], ['破', 2], ['出血', 3], ['交白卷', 3], ['不会', 2], ['找不到', 2], ['来不及', 2], ['迷路', 2], ['摔', 2], ['跌', 2], ['淹', 2], ['烧', 2], ['痛', 2]];
+function selectSubpages() {
+  const hotKeys = new Set(HOTLIST.map(h => h.e.k));
+  const scored = [];
+  for (const e of entries) {
+    e.sc.forEach((s, i) => {
+      let score = 0;
+      for (const [w, n] of INTENT_WORDS) if (s.s.includes(w)) score += n;
+      if (hotKeys.has(e.k)) score += 2;
+      if ([...s.s].length >= 4) score += 1;
+      if ([...s.v].length >= 30) score += 1;
+      scored.push({ e, s, i, score });
+    });
+  }
+  scored.sort((a, b) => b.score - a.score || a.e.k.localeCompare(b.e.k, 'zh') || a.s.s.localeCompare(b.s.s, 'zh'));
+  const perKey = new Map(); const picked = [];
+  for (const x of scored) {
+    if (picked.length >= 120) break;
+    const n = perKey.get(x.e.k) || 0;
+    if (n >= 3) continue;
+    perKey.set(x.e.k, n + 1); picked.push(x);
+  }
+  return picked;
+}
+const SUBPAGES = selectSubpages();
+const SUB_SET = new Set(SUBPAGES.map(x => `${x.e.k}|${x.s.s}`));
+const subUrl = (e, s) => `/dream/${enc(e.k)}/${enc(s.s)}`;
+const PILLAR_SLUG = '读梦方法';
+const pillarUrl = `/dream/${enc(PILLAR_SLUG)}`;
 
 /* 类别读法：每类三版读法框架，槽位填本条情境名/吉凶/维度，按梦象名独立哈希选版 */
 const CAT_LENS = {
@@ -975,6 +1117,16 @@ function symbolPage(e) {
   const seed = hashStr(e.k);
   const nb = neighbors(e), stats = catGradeStats(e);
   const scLabels = e.sc.map(s => scenarioLabel(s.v));
+  const scEmos = e.sc.map((s, i) => scenarioEmotion(s, scLabels[i]));
+  const emoRow = `<div class="emo-row" role="navigation" aria-label="按梦中感受定位情境">
+    <p class="emo-h">你梦里是什么感受？点开直达对应情境</p>
+${EMO_DEFS.map(([key, name, sub]) => {
+    const idx = scEmos.indexOf(key);
+    return idx >= 0
+      ? `    <a class="emo-cell" href="#sc-${idx}" data-emo="${key}"><span class="emo-name">${name}</span><span class="emo-sub">${esc(e.sc[idx].s)}</span></a>`
+      : `    <a class="emo-cell emo-miss" href="#selfask" data-emo="${key}"><span class="emo-name">${name}</span><span class="emo-sub">${sub}</span></a>`;
+  }).join('\n')}
+  </div>`;
   const title = `梦见${e.k}是什么意思_周公解梦详解`;
   const desc = trunc(`梦见${e.k}：传统断语倾向${grade}。${e.ct}另附心理学象征解读与${e.sc.length}种情境分述。`, 120);
   const canonical = SITE + symUrl(e);
@@ -1048,7 +1200,7 @@ function symbolPage(e) {
   ].filter(Boolean);
   const premium = PREMIUM[e.k] || null;
   const tocItems = [
-    ['archive', '小档案'], ['traditional', '传统断语'], ['scenarios', '情境分述'],
+    ['archive', '小档案'], ['traditional', '传统断语'], ['selfask', '自问三题'], ['scenarios', '情境分述'],
     ['psychology', '心理象征'], ...(premium ? [['premium', '精选解读']] : []),
     ['daily', '醒后自问'], ['faq', '常见问题'], ['related', '相关梦象'],
   ];
@@ -1069,6 +1221,8 @@ ${crumbNav([['周公解梦', '/'], ['解梦大全', '/dream/'], [`${catName}类`
       `本条共 ${e.sc.length} 种情境（${e.sc.map(s => s.s).join('、')}）：先挑与你梦境画面最像的一条，再看逐句拆读。倾向「${grade}」供参考，不作预告。`,
     ], htag(e, 'vc-path')))}</p>
   </div>
+  ${emoRow}
+  ${notMeanSection(e)}
   <nav class="toc" aria-label="本页目录">
     <p class="toc-h">本页目录</p>
     <div class="toc-row">
@@ -1093,9 +1247,11 @@ ${archive.map(a => `    ${a}`).join('\n')}
 ${gloss.map(g => `    <li>${esc(g)}</li>`).join('\n')}
   </ul>
   ${alias.length ? `<h2>传统解法变体</h2>\n  <ul class="sc-list">\n${alias.map(a => `    <li>${esc(a)}</li>`).join('\n')}\n  </ul>` : ''}
+  ${selfAskCards(e)}
   <h2 id="scenarios">情境分述</h2>
+  <p>每条情境已按梦中感受归类（本站归类：怕 / 好奇 / 平静 / 厌恶），可从页首情绪行直达。</p>
   <ul class="sc-list">
-${e.sc.map((s, i) => `    <li><span class="sc-head"><b>梦见${esc(s.s)}</b><span class="gpill ${SC_LABEL_TONE[scLabels[i]]}">${scLabels[i]}</span></span>${esc(s.v)}</li>`).join('\n')}
+${e.sc.map((s, i) => `    <li id="sc-${i}" data-emotion="${scEmos[i]}"><span class="sc-head"><b>梦见${esc(s.s)}</b><span class="gpill ${SC_LABEL_TONE[scLabels[i]]}">${scLabels[i]}</span><span class="gpill g0">感受·${emoName(scEmos[i])}</span></span>${esc(s.v)}${SUB_SET.has(`${e.k}|${s.s}`) ? `<br><a class="sc-sub" href="${subUrl(e, s)}">梦见${esc(s.s)}详解 →</a>` : ''}</li>`).join('\n')}
   </ul>
   <h2>情境吉凶对照</h2>
   <p>${esc(pick([
@@ -1128,6 +1284,7 @@ ${premium.map(p => `  <p>${esc(p)}</p>`).join('\n')}
   <p class="premium-links">延伸阅读：${rel.slice(0, 3).map(r => `<a href="${symUrl(r)}">梦见${esc(r.k)}是什么意思</a>`).join(' · ')}</p>` : ''}
   <h2 id="daily">落到日常：醒后自问</h2>
 ${tgPrompts.map((p, pi) => `  <p>${esc(weave(e, 'prompt' + pi, p))}</p>`).join('\n')}
+  <p>读梦的方法与吉凶五档的定法，见<a href="${pillarUrl}">《周公解梦是怎么读梦的》</a>。</p>
   <p>${esc(pick([
     `把上面几个问题在心里过一遍，再回头看情境分述——你会发现与自己梦境最贴的那一条，往往也最贴近你醒着时的处境。这正是梦的用处：它不预告命运，它照状态。`,
     `自问的顺序有讲究：先认情绪，再对情境，最后才看吉凶。顺序反了，容易被「${grade}」两个字牵着走；顺序对了，「${e.k}」这个意象对你当下的提醒反而更清楚。`,
@@ -1282,13 +1439,189 @@ ${Object.keys(CATS).map(c => `    <a class="cat-card" href="${catUrl(c)}"><span 
 ` + FOOT;
 }
 
+/* ---------- 情境子页（P1-4） ---------- */
+const EMO_READ = {
+  fear: [
+    (e, s) => `若你梦见「${s.s}」时心里发紧、想躲，先承认这份紧：怕的感受本身就是线索，它多半指向醒着时一直没处理的那件事。读法上先看断语给的做法，把那件事摊开写清，梦的追赶感通常随之退潮。`,
+    (e, s) => `「${s.s}」若伴着怕与躲，梦书的读法重在面对：怕的不是画面本身，而是画面背后那件悬着的事。先把事写下来分出轻重，再回头看断语的提醒，顺序不要反。`,
+  ],
+  curiosity: [
+    (e, s) => `若你梦见「${s.s}」时是好奇、想看清的，读法偏向探索：梦在把一件新事推到你面前。断语的倾向只作参考，真正值得留意的是你想靠近的那股劲指向什么。`,
+    (e, s) => `「${s.s}」若梦里是好奇而非害怕，说明意象对你更多是邀请而非威胁：可以靠近看看，但不必急着表态，先观察一阵再定去留。`,
+  ],
+  calm: [
+    (e, s) => `若你梦见「${s.s}」时心里平静、甚至舒坦，读法偏向确认：梦在给你的状态盖一个安稳的戳。断语的提醒照常对照，但不必因为查了梦书反而生出不安。`,
+    (e, s) => `「${s.s}」若梦中不慌，说明这件事在你心里已经有谱了。读法上以断语的做法为辅、自己的节奏为主，顺势推进即可。`,
+  ],
+  disgust: [
+    (e, s) => `若你梦见「${s.s}」时是别扭、想避开的，读法偏向边界：梦在替你说「这件事我不想沾」。先分清你想避开的是事还是人，再看断语给的分寸提醒。`,
+    (e, s) => `「${s.s}」若伴着厌恶与别扭，梦书多作提醒读：不适感指向一处需要划清的边界。把边界想清，梦的别扭通常就散了。`,
+  ],
+};
+function subPage(e, s, i) {
+  const label = scenarioLabel(s.v);
+  const emo = scenarioEmotion(s, label);
+  const grade = GRADE[String(e.g)], gc = GRADE_CLASS[String(e.g)];
+  const catName = CATS[e.c];
+  const title = `梦见${s.s}是什么意思_周公解梦详解`;
+  const desc = trunc(`梦见${s.s}：${s.v}本页为「${e.k}」的情境详解，含民俗断语、感受读法与同主键其他情境互链。`, 120);
+  const canonical = SITE + subUrl(e, s);
+  const siblings = e.sc.map((x, xi) => ({ x, xi })).filter(({ xi }) => xi !== i);
+  const qa = [
+    [`梦见${s.s}是吉是凶？`, `本站按断语措辞把「${s.s}」归为「${label}」（本站归类）：${s.v}吉凶只是民俗说法的倾向归类，不预告具体结果。`],
+    [`梦见${s.s}和梦见${e.k}有什么关系？`, `「${s.s}」是「${e.k}」条目下的一种具体情境。主键页「${e.k}」的总体倾向为「${grade}」，但情境不同结论会变——本页只读「${s.s}」这一种情形，整条对照见主键页。`],
+  ];
+  const ld = [
+    {
+      '@context': 'https://schema.org', '@type': 'Article',
+      headline: `梦见${s.s}是什么意思`, description: desc, inLanguage: 'zh-CN',
+      dateModified: TODAY, mainEntityOfPage: canonical, image: `${SITE}/og.png`,
+      articleSection: `${catName}类`, keywords: [`梦见${s.s}`, `梦见${e.k}`, ...(e.tg || [])].join(','),
+      author: { '@type': 'Organization', name: '周公解梦' },
+      publisher: { '@type': 'Organization', name: '周公解梦', url: SITE },
+    },
+    faqLd(qa),
+    crumbLd([['周公解梦', '/'], ['解梦大全', '/dream/'], [`${catName}类`, catUrl(e.c)], [`梦见${e.k}`, symUrl(e)], [`梦见${s.s}`, subUrl(e, s)]]),
+  ];
+  const deep = scenarioDeep(e, e.sc.map(x => scenarioLabel(x.v)))[i];
+  const rel = related(e, 4);
+  return head({ title, desc, canonical, ld, section: `${catName}类` }) + `
+${crumbNav([['周公解梦', '/'], ['解梦大全', '/dream/'], [`${catName}类`, catUrl(e.c)], [`梦见${e.k}`, symUrl(e)], [`梦见${s.s}`, subUrl(e, s)]])}
+<article class="card dream-page">
+  <h1>梦见${esc(s.s)}是什么意思</h1>
+  <div class="verdict-card">
+    <div class="vc-top">
+      <span class="grade ${gc}">${GRADE_MARK[String(e.g)]} 民俗倾向 · ${grade}</span>
+      <span class="gpill ${SC_LABEL_TONE[label]}">${label}</span>
+      <span class="gpill g0">感受·${emoName(emo)}</span>
+      ${(e.tg || []).map(t => `<span class="chip ghost">${esc(t)}</span>`).join('')}
+    </div>
+    <p class="vc-lead">${esc(firstSent(s.v))}</p>
+    <p class="vc-path">本页只读「${esc(s.s)}」这一种情境；「${esc(e.k)}」的全部情境与逐句拆读见<a href="${symUrl(e)}#sc-${i}">主键页对应情境段</a>。吉凶为传统说法倾向，不预告结果。</p>
+  </div>
+  ${notMeanSection(e)}
+  <h2>本情境深读</h2>
+  <p>${esc(s.v)}</p>
+  <p>${esc(deep)}</p>
+  <h2>按感受读这一情境</h2>
+  <p>${esc(pick(EMO_READ[emo], htag(e, 'sub-emo' + s.s))(e, s))}</p>
+  <h2>与「${esc(e.k)}」总断的关系</h2>
+  <p>${esc(pick([
+    `梦书给「${e.k}」的总断开头是「${firstSent(e.ct)}」，总体倾向「${grade}」。「${s.s}」是其中一条分情境：总断给大方向，本情境按断语措辞归为「${label}」，读的时候以本情境为准、总断为辅。`,
+    `先分清两层：「${e.k}」总断说的是这类梦通常指向什么（倾向「${grade}」），「${s.s}」说的是你这一场具体的画面。画面对上了本情境，就按「${label}」读；只对上一半，结论打折看。`,
+  ], htag(e, 'sub-rel' + s.s)))}</p>
+  <h2>醒后自问</h2>
+  <ol class="q-cards">
+    <li>${esc(pick([
+      `梦见「${s.s}」时，你的感受更接近${emoName(emo)}，还是别的？感受对不上，就去主键页按情绪行换一条情境读。`,
+      `醒来时「${s.s}」的画面还剩什么细节？把细节写下来，再对照断语的做法与提醒。`,
+    ], htag(e, 'sub-q' + s.s)))}</li>
+    <li>${esc((e.tg || []).filter(t => TG_Q[t]).map(t => TG_Q[t])[0] || '回想最近一周：哪件事在你心里占的位置最重？')}</li>
+  </ol>
+  <h2>同主键其他情境</h2>
+  <ul class="sc-list">
+${siblings.map(({ x, xi }) => `    <li><span class="sc-head"><b>梦见${esc(x.s)}</b><span class="gpill ${SC_LABEL_TONE[scenarioLabel(x.v)]}">${scenarioLabel(x.v)}</span></span>${esc(firstSent(x.v))}${SUB_SET.has(`${e.k}|${x.s}`) ? `<br><a class="sc-sub" href="${subUrl(e, x)}">梦见${esc(x.s)}详解 →</a>` : `<br><a class="sc-sub" href="${symUrl(e)}#sc-${xi}">在主键页看这一情境 →</a>`}</li>`).join('\n')}
+  </ul>
+  <p><a href="${symUrl(e)}">← 回「梦见${esc(e.k)}」主键页：全部情境、逐句拆读与心理象征</a></p>
+  <h2 id="faq">常见问题</h2>
+  <dl class="faq">
+${qa.map(([q, a]) => `    <dt>${esc(q)}</dt><dd>${esc(a)}</dd>`).join('\n')}
+  </dl>
+  <h2>相关梦象</h2>
+  <div class="rel-cards">
+${rel.map(r => `    <a class="rel-card" href="${symUrl(r)}"><span class="rc-name">梦见${esc(r.k)}</span><span class="rc-meta"><span class="gpill ${GRADE_TONE[String(r.g)]}">${GRADE_MARK[String(r.g)]} ${GRADE[String(r.g)]}</span><span class="rc-cat">${CATS[r.c]}类</span></span></a>`).join('\n')}
+  </div>
+  ${SEARCH_BOX}
+</article>
+` + FOOT;
+}
+
+/* ---------- 支柱页（P1-6）：周公解梦是怎么读梦的 ---------- */
+function pillarPage() {
+  const title = '周公解梦是怎么读梦的_读梦方法与吉凶五档规则';
+  const desc = '周公解梦的读梦机制三层（谐音、文化象征、五行）、典籍分歧如何处理、吉凶五档规则公开与梦科学小结。本站口径：民俗倾向、不保证结果。';
+  const canonical = SITE + pillarUrl;
+  const qa = [
+    ['周公解梦的吉凶是怎么定的？', '本站五档（大吉、吉、平、凶、大凶）是传统断语的倾向归类：先看梦书原文对意象的总体定性，再看情境条目的措辞（宜、利、成偏吉侧；防、避、忌、慎偏提醒侧）。它是民俗归类，不是预言，更不保证结果。'],
+    ['不同梦书说法不一致怎么办？', '本站把分歧并列呈现：同一意象在不同版本梦书里读法不同，就把几种读法摆开，注明各自依据，不替读者盖章下定论。情境细节对上哪一种，就按哪一种读。'],
+    ['梦见某件事是不是预示它会发生？', '不是。梦是大脑整理记忆与情绪的方式，它提示状态，不预告命运。本站所有解读均为民俗说法与心理学象征的文化娱乐参考，不构成医学、心理、投资或人生决策建议。'],
+  ];
+  const ld = [
+    {
+      '@context': 'https://schema.org', '@type': 'Article',
+      headline: '周公解梦是怎么读梦的', description: desc, inLanguage: 'zh-CN',
+      dateModified: TODAY, mainEntityOfPage: canonical, image: `${SITE}/og.png`,
+      author: { '@type': 'Organization', name: '周公解梦' },
+      publisher: { '@type': 'Organization', name: '周公解梦', url: SITE },
+    },
+    faqLd(qa),
+    crumbLd([['周公解梦', '/'], ['解梦大全', '/dream/'], ['读梦方法', pillarUrl]]),
+  ];
+  const gradeRows = [
+    ['✦ 大吉', '传统断语对该意象总体定性偏强吉，且多数情境条目措辞偏「得、成、进」一侧。'],
+    ['● 吉', '断语总体偏吉，情境条目以宜、利、顺为主，提醒条目较少。'],
+    ['○ 平', '断语定性居中，或吉凶随情境而变、两头条目大致相当。'],
+    ['▲ 凶', '断语总体偏提醒，情境条目多见防、避、忌、慎等措辞。'],
+    ['✖ 大凶', '传统断语定性偏强凶，多数情境条目指向需留意的处境。'],
+  ];
+  return head({ title, desc, canonical, ld }) + `
+${crumbNav([['周公解梦', '/'], ['解梦大全', '/dream/'], ['读梦方法', pillarUrl]])}
+<article class="card dream-page">
+  <h1>周公解梦是怎么读梦的</h1>
+  <p>这一页把本站的读梦方法摊开讲：传统梦书靠什么把意象读成断语、说法打架时怎么处理、吉凶五档是怎么定的、以及现代梦科学怎么看。读懂方法，再看任何一条梦象页，你就知道每句话的依据在哪、边界在哪。本站口径先说清：所有解读都是<strong>民俗倾向，不保证结果</strong>。</p>
+  <h2>机制三层：梦书为什么这样读</h2>
+  <h2>第一层：谐音</h2>
+  <p>民俗解梦最古老的一层是谐音取义：意象的名字与某个吉凶词同音或近音，就借音定性。比如鱼与「余」相谐，民俗多读作有余、宽裕；蝙蝠的「蝠」与「福」相谐，常被读作福气临门。谐音层解释的是「为什么古人这样联想」，它属于民俗语言游戏，本站呈现时一律标注为传统说法，不当作事实断言。</p>
+  <h2>第二层：文化象征</h2>
+  <p>第二层是共享的文化象征：某些意象在漫长的农耕与礼俗生活中沉淀了稳定联想——水主流动与财气、火主兴旺与急躁、蛇在民俗里既主财气暗聚也主心事缠人。这一层与现代心理学讲的「象征」有相通之处：意象承载的是集体经验压缩成的符号。本站梦象页的「心理象征」一节读的正是这一层，把民俗象征与心理学象征并排呈现。</p>
+  <h2>第三层：五行</h2>
+  <p>第三层是五行框架：传统梦书常把意象归入金木水火土，再按生克关系推读法——比如水类意象多与财气、流动相连，火类多与兴旺、急躁相连。五行在本站只作民俗框架的说明：它解释传统断语的内部逻辑，不作为判断现实的依据。读梦象页时若看到五行式措辞，把它理解为古人的分类法即可。</p>
+  <h2>典籍分歧怎么处理</h2>
+  <p>梦书流传两千多年，版本众多，同一意象在不同版本里读法常常打架。本站的处理原则有三条：第一，分歧并列——把几种读法摆开，注明各自的情境条件，不替读者盖章；第二，情境优先——总断给大方向，具体情境（比如被蛇追咬还是蛇进家门）决定读法，细节对不上就打折看；第三，措辞归类透明——情境的吉凶标签（倾向吉、吉中带慎、平稳、需留意）是本站按断语措辞做的归类，页面上明示「本站归类」，不冒充古人原话。</p>
+  <h2>吉凶五档规则公开</h2>
+  <p>本站每个梦象的吉凶倾向分五档，定法公开如下。先看传统断语对意象的总体定性，再看情境条目的措辞分布：宜、利、成、顺、得等偏吉侧，防、避、忌、慎、忧等偏提醒侧，两头都有记为吉中带慎。五档只是民俗归类，同一意象换个情境结论可以相反——所以本站把结论卡与情境分述放在同一页，先对号，再看档。</p>
+  <table class="grade-table">
+    <tr><th>档位</th><th>定法</th></tr>
+${gradeRows.map(([g, d]) => `    <tr><th>${g}</th><td>${d}</td></tr>`).join('\n')}
+  </table>
+  <h2>梦科学小结</h2>
+  <p>现代睡眠研究对梦的共识大体有三点。其一，连续性：梦的内容多半延续醒着时的关切——白天占你心思的事，夜里常换个形状回来。其二，情绪加工：做梦睡眠参与情绪记忆的整理，这也是为什么情绪浓烈的梦醒来后印象最深。其三，威胁模拟：一种有影响力的假说认为，梦境常排演威胁场景，相当于给大脑做预演。这三点与本站的读法并不冲突：梦书读的是意象的民俗含义，梦科学读的是梦为什么出现。两者都指向同一句提醒——梦提示状态，不预告命运。若噩梦频发并影响白天状态，可试试意象排演（睡前把梦的结局改写成平和版本），持续困扰时可拨打全国心理援助热线 12356。</p>
+  <h2>怎么用本站读你的梦</h2>
+  <p>三步即可：第一步，在梦象页结论卡下方先认感受（怕、好奇、平静、厌恶），点情绪行直达对应情境；第二步，读「这个梦不意味着什么」与自问三题，把边界与线索分清；第三步，再读传统断语与心理象征，情境对上了才算数。高频情境另有独立详解页（如被蛇追咬、牙齿出血、考试答不出），在梦象页的情境条目下可直达。</p>
+  <h2>按分类继续读</h2>
+  <div class="cat-cards">
+${Object.keys(CATS).map(c => `    <a class="cat-card" href="${catUrl(c)}"><span class="cc-name">${CATS[c]}类</span><span class="cc-count">${byCat[c].length} 象</span><span class="cc-eg">如：${byCat[c].slice(0, 4).map(e => `梦见${esc(e.k)}`).join('、')}…</span></a>`).join('\n')}
+  </div>
+  <h2>高频梦象</h2>
+  <div class="rel-cards">
+${HOTLIST.slice(0, 12).map(({ label, e }) => `    <a class="rel-card" href="${symUrl(e)}"><span class="rc-name">梦见${esc(label)}</span><span class="rc-meta"><span class="gpill ${GRADE_TONE[String(e.g)]}">${GRADE_MARK[String(e.g)]} ${GRADE[String(e.g)]}</span><span class="rc-cat">${CATS[e.c]}类</span></span></a>`).join('\n')}
+  </div>
+  <h2 id="faq">常见问题</h2>
+  <dl class="faq">
+${qa.map(([q, a]) => `    <dt>${esc(q)}</dt><dd>${esc(a)}</dd>`).join('\n')}
+  </dl>
+  <p>本站内容为传统民俗解梦说法与心理学象征理论的文化娱乐参考，不构成任何医学、心理、投资、法律或人生决策建议。情境子页扩批门控：首批子页上线 14 天后以 Search Console 收录率为准，达标再扩批，未收录不扩。</p>
+</article>
+` + FOOT;
+}
+
 /* ---------- 写出 ---------- */
 if (existsSync(OUT)) rmSync(OUT, { recursive: true });
 mkdirSync(OUT, { recursive: true });
 for (const e of entries) writeFileSync(join(OUT, `${e.k}.html`), symbolPage(e));
 for (const c of Object.keys(CATS)) writeFileSync(join(OUT, `category-${c}.html`), categoryPage(c));
 writeFileSync(join(OUT, 'index.html'), hubPage());
-console.log(`梦象页 ${entries.length} + 分类页 ${Object.keys(CATS).length} + 枢纽页 1 → web/dream/`);
+writeFileSync(join(OUT, `${PILLAR_SLUG}.html`), pillarPage());
+for (const { e, s, i } of SUBPAGES) {
+  mkdirSync(join(OUT, e.k), { recursive: true });
+  writeFileSync(join(OUT, e.k, `${s.s}.html`), subPage(e, s, i));
+}
+writeFileSync(join(ROOT, 'tools', 'peer-subpages.json'), JSON.stringify({
+  generated: TODAY, count: SUBPAGES.length,
+  gate: '上线 14 天后看 Search Console 子页收录率，达标再扩批，未收录不扩',
+  pages: SUBPAGES.map(({ e, s, score }) => ({ k: e.k, s: s.s, score, url: subUrl(e, s) })),
+}, null, 1) + '\n');
+console.log(`梦象页 ${entries.length} + 分类页 ${Object.keys(CATS).length} + 枢纽页 1 + 支柱页 1 + 情境子页 ${SUBPAGES.length} → web/dream/`);
 
 /* ---------- sitemap / robots ---------- */
 const urls = [
@@ -1299,7 +1632,9 @@ const urls = [
   [`${SITE}/contact`, '0.3', 'monthly'],
   [`${SITE}/terms`, '0.3', 'monthly'],
   ...Object.keys(CATS).map(c => [SITE + catUrl(c), '0.7', 'monthly']),
+  [SITE + pillarUrl, '0.8', 'monthly'],
   ...entries.map(e => [SITE + symUrl(e), PREMIUM[e.k] ? '0.8' : '0.6', 'monthly']),
+  ...SUBPAGES.map(({ e, s }) => [SITE + subUrl(e, s), '0.5', 'monthly']),
 ];
 writeFileSync(join(WEB, 'sitemap.xml'),
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
@@ -1322,6 +1657,7 @@ ${HOTLIST.slice(0, 12).map(({ label, e }) => `      <a class="di-card" href="${s
     </div>
     <div class="dream-index-cats">
 ${Object.keys(CATS).map(c => `      <a class="di-cat" href="${catUrl(c)}">${CATS[c]}类 <span>${byCat[c].length}</span></a>`).join('\n')}
+      <a class="di-cat" href="${pillarUrl}">读梦方法</a>
       <a class="di-cat di-all" href="/dream/">全部梦象 →</a>
     </div>
   </section>
