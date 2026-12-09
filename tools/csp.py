@@ -34,12 +34,21 @@ def digest(s):
 
 def main():
     check = '--check' in sys.argv
-    html = open(HTML, encoding='utf-8').read()
-    scripts = inline_scripts(html)
-    if not scripts:
+    # 哈希并集：index（看门狗）+ 枢纽页（Consent/push）+ about（Consent），覆盖全站内联脚本形态
+    hashes = []
+    scripts = []
+    for rel in ('index.html', os.path.join('dream', 'index.html'), 'about.html'):
+        p = os.path.join(ROOT, rel)
+        if not os.path.exists(p):
+            continue
+        for s in inline_scripts(open(p, encoding='utf-8').read()):
+            h = digest(s)
+            if h not in hashes:
+                hashes.append(h)
+                scripts.append(s)
+    if not hashes:
         print('未发现内联脚本；请把 CSP 的 script-src 改回 \'self\'')
         return 1
-    hashes = [digest(s) for s in scripts]
     print('内联脚本 %d 段：' % len(hashes))
     for h, s in zip(hashes, scripts):
         print('  %s  (%d bytes)' % (h, len(s.encode())))
@@ -50,14 +59,21 @@ def main():
         print('✗ _headers 里找不到 script-src')
         return 1
     cur = m.group(1).strip()
-    want = "'self' " + ' '.join("'%s'" % h for h in hashes) + ' https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.doubleclick.net'
-    if cur == want:
+    # fundingchoicesmessages.google.com：Google CMP（Privacy & messaging）脚本/连接/框架域
+    want = "'self' " + ' '.join("'%s'" % h for h in hashes) + ' https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.doubleclick.net https://fundingchoicesmessages.google.com'
+    fc_ok = ('connect-src' in head and 'https://fundingchoicesmessages.google.com' in re.search(r"connect-src([^;]*);", head).group(1)
+             and 'https://fundingchoicesmessages.google.com' in re.search(r"frame-src([^;]*);", head).group(1))
+    if cur == want and fc_ok:
         print('✓ CSP 已一致，无需修改')
         return 1 if check else 0
     if check:
-        print('✗ CSP 不一致\n  现在: %s\n  应为: %s' % (cur, want))
+        print('✗ CSP 不一致\n  现在: %s\n  应为: %s\n  fundingchoices connect/frame: %s' % (cur, want, fc_ok))
         return 1
     head = head[:m.start(1)] + ' ' + want + head[m.end(1):]
+    for directive in ('connect-src', 'frame-src'):
+        mm = re.search(directive + r"([^;]*);", head)
+        if mm and 'fundingchoicesmessages.google.com' not in mm.group(1):
+            head = head[:mm.end(1)] + ' https://fundingchoicesmessages.google.com' + head[mm.end(1):]
     open(HEAD, 'w', encoding='utf-8').write(head)
     print('✓ 已写入 _headers')
     # 回读校验，避免写出半截文件

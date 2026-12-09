@@ -3,7 +3,7 @@
   Referrer-Policy: no-referrer
   X-Frame-Options: SAMEORIGIN
   Permissions-Policy: geolocation=(), camera=(), microphone=(), payment=(), usb=()
-  Content-Security-Policy: default-src 'self'; img-src 'self' data: blob: https://*.googlesyndication.com https://*.doubleclick.net https://*.google.com; style-src 'self' 'unsafe-inline'; script-src 'self' 'sha256-fgT63hxxQTcYvxdGtPOi0+oJMPcOQ/u7kjZCtUjaPwQ=' https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.doubleclick.net; connect-src 'self' https://*.googlesyndication.com https://*.doubleclick.net https://*.google.com; frame-src https://googleads.g.doubleclick.net https://*.googlesyndication.com; base-uri 'none'; form-action 'none'; frame-ancestors 'self'
+  Content-Security-Policy: default-src 'self'; img-src 'self' data: blob: https://*.googlesyndication.com https://*.doubleclick.net https://*.google.com; style-src 'self' 'unsafe-inline'; script-src 'self' 'sha256-1MG2r8r4HWjfuPRxpYaGaIVVP81AqAM5F0YYlN9Piqs=' 'sha256-ztBmI8oc8eV2XvmMDVSJo1nr3LVoz88CnVCQULg6kHE=' 'sha256-fgT63hxxQTcYvxdGtPOi0+oJMPcOQ/u7kjZCtUjaPwQ=' 'sha256-hwnkdvuEedvY4oYorranVZYgwUegYKPjlIoh26SSuwg=' https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.doubleclick.net https://fundingchoicesmessages.google.com; connect-src 'self' https://*.googlesyndication.com https://*.doubleclick.net https://*.google.com https://fundingchoicesmessages.google.com; frame-src https://googleads.g.doubleclick.net https://*.googlesyndication.com https://fundingchoicesmessages.google.com; base-uri 'none'; form-action 'none'; frame-ancestors 'self'
 
 # 注意：Pages 对同时匹配的规则是「拼接」而非「覆盖」，
 # 所以 Cache-Control 只能在一条规则里出现，否则会拼出冲突值。

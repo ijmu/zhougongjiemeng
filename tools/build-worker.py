@@ -92,9 +92,20 @@ def build():
         if need not in files:
             print(f'  ! 缺少 {need}，先跑 tools/build.mjs')
 
-    html = files['index.html'].decode('utf-8')
-    hashes = inline_hashes(html)
-    script_src = "'self' " + ' '.join("'%s'" % h for h in hashes) + ' https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.doubleclick.net'
+    # 哈希并集与 csp.py 同口径：index + 枢纽页 + about，覆盖 Consent/push 内联脚本
+    # （dream/ 不进打包 files，枢纽页须直读磁盘，否则其内联脚本哈希会漏）
+    hashes = []
+    for rel in ('index.html', 'dream/index.html', 'about.html'):
+        if rel in files:
+            html = files[rel].decode('utf-8')
+        elif os.path.exists(os.path.join(WEB, rel)):
+            html = open(os.path.join(WEB, rel), encoding='utf-8').read()
+        else:
+            continue
+        for h in inline_hashes(html):
+            if h not in hashes:
+                hashes.append(h)
+    script_src = "'self' " + ' '.join("'%s'" % h for h in hashes) + ' https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.doubleclick.net https://fundingchoicesmessages.google.com'
     print('  内联脚本哈希: ' + (', '.join(hashes) or '（无）'))
 
     # 打包成 {path: [contentType, cacheControl, base64]}
@@ -182,7 +193,7 @@ def deploy(path):
 WORKER_TMPL = r'''/* 自动生成，勿手改 —— 源 web/ + tools/build-worker.py */
 const ASSETS = __ASSETS__;
 const CSP = "default-src 'self'; img-src 'self' data: blob: https://*.googlesyndication.com https://*.doubleclick.net https://*.google.com; style-src 'self' 'unsafe-inline'; "
-  + "script-src __CSP_SCRIPT__; connect-src 'self' https://*.googlesyndication.com https://*.doubleclick.net https://*.google.com; frame-src https://googleads.g.doubleclick.net https://*.googlesyndication.com; base-uri 'none'; form-action 'none'; frame-ancestors 'self'";
+  + "script-src __CSP_SCRIPT__; connect-src 'self' https://*.googlesyndication.com https://*.doubleclick.net https://*.google.com https://fundingchoicesmessages.google.com; frame-src https://googleads.g.doubleclick.net https://*.googlesyndication.com https://fundingchoicesmessages.google.com; base-uri 'none'; form-action 'none'; frame-ancestors 'self'";
 
 // base64 → Uint8Array（Worker 无 atob 的 Node 版，用原生 atob + 手写解码）
 const CACHE = new Map();

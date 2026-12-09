@@ -257,7 +257,22 @@ const SISTER = { name: '号码玄机 · 手机号码吉凶测算', url: 'https:/
 const symUrl = e => `/dream/${enc(e.k)}`;
 const catUrl = c => `/dream/category-${c}`;
 
+/* Consent Mode v2 默认拒绝（与姊妹站 laicai 同口径）：须在 adsbygoogle 加载前执行，
+ * EEA 同意状态由 AdSense 后台 Privacy & messaging 的 Google CMP 在用户同意后更新。
+ * 内联脚本哈希由 tools/csp.py 与 build-worker.py 统一收集（index+枢纽+about 并集）。 */
+const CONSENT = `<script>window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){window.dataLayer.push(arguments)};window.gtag("consent","default",{ad_storage:"denied",analytics_storage:"denied",ad_user_data:"denied",ad_personalization:"denied",functionality_storage:"granted",security_storage:"granted",wait_for_update:2000});window.gtag("set","ads_data_redaction",true);</script>
+<!-- Google Funding Choices CMP: 在 AdSense 后台 Privacy & messaging 发布 GDPR 消息后，把 CMP 标签粘贴到此处（CSP 已放行 fundingchoicesmessages.google.com）。Consent Mode v2 默认值已在上方拒绝广告/分析存储，待同意后由 CMP 更新。 -->`;
+
 const ADSENSE = `<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5633189368787002" crossorigin="anonymous"></script>`;
+
+/* 手动广告位（过审后合并本分支前：在 AdSense 后台建广告单元，把 data-ad-slot 换成真实 ID）。
+ * 预留 min-height 防 CLS；push 脚本与全站同字节（CSP 哈希并集覆盖）。 */
+const AD_PUSH = `<script>(adsbygoogle=window.adsbygoogle||[]).push({});</script>`;
+const adSlot = name => `  <aside class="ad-slot" aria-label="广告">
+    <!-- 广告位 ${name}：过审后在 AdSense 后台创建广告单元，将 data-ad-slot 替换为真实广告单元 ID -->
+    <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-5633189368787002" data-ad-slot="0000000000" data-ad-format="auto" data-full-width-responsive="true"></ins>
+    ${AD_PUSH}
+  </aside>`;
 
 const ANALYTICS = `<!-- 统计埋点（未启用；等站点 ID 下发后启用，勿填假 ID）：
   GA4: 将 G-XXXXXXXXXX 换成真实测量 ID 后取消注释，并同步在 _headers 的 CSP 中
@@ -347,6 +362,8 @@ const PAGE_CSS = `<style>
 .premium-links{font-size:14.5px;line-height:1.9}
 .sister-note{font-size:14.5px;line-height:1.85;color:var(--dim)}
 .sister-note a{color:var(--jade2)}
+.ad-slot{margin:22px 0;min-height:280px;display:flex;align-items:center;justify-content:center}
+.ad-slot .adsbygoogle{width:100%}
 </style>`;
 
 const SEARCH_BOX = `<div class="dream-search" role="search">
@@ -395,6 +412,7 @@ ${section ? `<meta property="article:section" content="${esc(section)}">` : ''}
 ${PAGE_CSS}
 <script type="application/ld+json">${JSON.stringify(ld)}</script>
 <link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin>
+${CONSENT}
 ${ADSENSE}
 ${ANALYTICS}
 </head>
@@ -1069,6 +1087,7 @@ ${crumbNav([['周公解梦', '/'], ['解梦大全', '/dream/'], [`${catName}类`
       `本条共 ${e.sc.length} 种情境（${e.sc.map(s => s.s).join('、')}）：先挑与你梦境画面最像的一条，再看逐句拆读。倾向「${grade}」供参考，不作预告。`,
     ], htag(e, 'vc-path')))}</p>
   </div>
+${adSlot('dream-top')}
   <nav class="toc" aria-label="本页目录">
     <p class="toc-h">本页目录</p>
     <div class="toc-row">
@@ -1174,6 +1193,7 @@ ${qa.map(([q, a], qi) => `    <dt>${esc(q)}</dt><dd>${esc(weave(e, 'faq' + qi, a
   <div class="pn-row">
 ${[nb.prev, nb.next].map((r, i) => r ? `    <a class="rel-card" href="${symUrl(r)}"><span class="rc-dir">${i === 0 ? '← 上一条' : '下一条 →'}</span><span class="rc-name">梦见${esc(r.k)}</span><span class="rc-meta"><span class="gpill ${GRADE_TONE[String(r.g)]}">${GRADE_MARK[String(r.g)]} ${GRADE[String(r.g)]}</span></span></a>` : `    <span class="rel-card" aria-hidden="true"><span class="rc-dir">${i === 0 ? '← 上一条' : '下一条 →'}</span><span class="rc-name">已到${i === 0 ? '类首' : '类尾'}</span></span>`).join('\n')}
   </div>
+${adSlot('dream-mid')}
   <h2 id="related">相关梦象</h2>
   <div class="rel-cards">
 ${rel.map(r => `    <a class="rel-card" href="${symUrl(r)}"><span class="rc-name">梦见${esc(r.k)}</span><span class="rc-meta"><span class="gpill ${GRADE_TONE[String(r.g)]}">${GRADE_MARK[String(r.g)]} ${GRADE[String(r.g)]}</span><span class="rc-cat">${CATS[r.c]}类</span></span></a>`).join('\n')}
@@ -1219,6 +1239,7 @@ ${crumbNav([['周公解梦', '/'], ['解梦大全', '/dream/'], [`${catName}类`
   <p>梦书${catName}类共收录 ${list.length} 个梦象（${groups.map(([, n, g]) => `${n} ${g.length} 象`).join('、')}）。点开任意一项，看传统断语、心理象征与情境分述；想整段解梦，可回到<a href="/">在线解梦</a>把梦说完整。</p>
 ${CAT_INTRO[c].map(p => `  <p>${esc(p)}</p>`).join('\n')}
   ${c === 'spirit' ? `<p class="sister-note">对民俗数理感兴趣的读者，也可到姊妹站<a href="${SISTER.url}" rel="noopener">${SISTER.name}</a>看看：${SISTER.desc}</p>` : ''}
+${adSlot('category')}
   ${SEARCH_BOX}
   <nav class="cat-tabs" aria-label="梦象分类">
 ${Object.keys(CATS).map(x => `    <a href="${catUrl(x)}"${x === c ? ' class="on" aria-current="page"' : ''}>${CATS[x]}类</a>`).join('\n')}
@@ -1272,6 +1293,7 @@ ${crumbNav([['周公解梦', '/'], ['解梦大全', '/dream/']])}
   <div class="rel-cards">
 ${HOTLIST.slice(0, 12).map(({ label, e }) => `    <a class="rel-card" href="${symUrl(e)}"><span class="rc-name">梦见${esc(label)}</span><span class="rc-meta"><span class="gpill ${GRADE_TONE[String(e.g)]}">${GRADE_MARK[String(e.g)]} ${GRADE[String(e.g)]}</span><span class="rc-cat">${CATS[e.c]}类</span></span></a>`).join('\n')}
   </div>
+${adSlot('hub')}
   <h2>按分类翻梦书</h2>
   <div class="cat-cards">
 ${Object.keys(CATS).map(c => `    <a class="cat-card" href="${catUrl(c)}"><span class="cc-name">${CATS[c]}类</span><span class="cc-count">${byCat[c].length} 象</span><span class="cc-eg">如：${byCat[c].slice(0, 4).map(e => `梦见${esc(e.k)}`).join('、')}…</span></a>`).join('\n')}
@@ -1334,6 +1356,7 @@ if (idx.includes('<!-- longtail-nav:start -->')) {
 
 /* 首页「最新页面」模块（按语料最近修订排序）+ 姊妹站卡，幂等标记替换 */
 const latestBlock = `<!-- latest-nav:start -->
+${adSlot('home')}
   <section class="card" id="card-latest-pages">
     <div class="card-h"><span class="ci">新</span><h2>最新页面</h2><span class="hint">最近修订的梦象详解</span></div>
     <p class="tip">以下详解页的语料最近刚修订过，点开即读传统断语、心理象征与情境分述。本站采用双线读法：民俗断语呈现古人对意象的说法与吉凶倾向归类，心理象征则把意象读作情绪与状态的隐喻，两条线互为参照。查梦时不妨先回忆三个细节——最突出的意象、它所处的状态、醒来时最强烈的感受——再对照条目里的情境分述，能更快找到最贴合自己处境的那一条。梦提示状态，不预告命运；本站内容为文化娱乐参考，不构成任何专业建议。</p>
