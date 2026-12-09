@@ -36,6 +36,11 @@ for (const k of samples) {
     ['aria-label="面包屑"', '语义面包屑'],
     ['data-dream-search', '搜索入口'],
     ['民俗倾向', '吉凶民俗口径'],
+    ['class="emo-row"', '情绪四格行'],
+    ['data-emotion=', '情境情绪打标'],
+    ['id="notmean"', '不意味着什么段'],
+    ['id="selfask"', '自问三题'],
+    ['读梦方法', '支柱页入口'],
   ];
   const miss = checks.filter(([s]) => !h.includes(s)).map(([, n]) => n);
   const relCount = (h.match(/href="\/dream\/%/g) || []).length;
@@ -63,7 +68,15 @@ function resolves(href) {
   return false;
 }
 let linkTotal = 0, broken = [];
-const pagesToCheck = ['index.html', ...readdirSync(DREAM).map(f => 'dream/' + f)];
+const dreamHtml = [];
+(function walkDream(dir, rel) {
+  for (const n of readdirSync(dir, { withFileTypes: true })) {
+    const r = rel ? rel + '/' + n.name : n.name;
+    if (n.isDirectory()) walkDream(join(dir, n.name), r);
+    else if (n.name.endsWith('.html')) dreamHtml.push(r);
+  }
+})(DREAM, '');
+const pagesToCheck = ['index.html', ...dreamHtml.map(f => 'dream/' + f)];
 for (const rel of pagesToCheck) {
   const h = readFileSync(join(WEB, rel), 'utf8');
   for (const m of h.matchAll(/href="(\/[^"]*)"/g)) {
@@ -77,7 +90,7 @@ else ok(`内链全量 ${linkTotal} 条无断链（覆盖 ${pagesToCheck.length} 
 /* 3. sitemap 对账 */
 const sm = readFileSync(join(WEB, 'sitemap.xml'), 'utf8');
 const locs = [...sm.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]);
-const dreamFiles = readdirSync(DREAM).filter(f => f.endsWith('.html')).length;
+const dreamFiles = readdirSync(DREAM, { recursive: true }).filter(f => String(f).endsWith('.html')).length;
 const staticPages = ['about.html', 'privacy.html', 'contact.html', 'terms.html'].filter(f => existsSync(join(WEB, f))).length;
 const expected = 1 + dreamFiles + staticPages; /* 首页 + dream 全部页 + 合规静态页 */
 if (locs.length !== expected) bad(`sitemap ${locs.length} 条 ≠ 期望 ${expected}（首页1 + dream ${dreamFiles} + 静态 ${staticPages}）`);
