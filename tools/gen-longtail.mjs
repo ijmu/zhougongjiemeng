@@ -385,6 +385,7 @@ function head({ title, desc, canonical, ld, section }) {
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="google-site-verification" content="0TBhpUE-L2VQR8fAB-SYRrNEBP-UvGDUBbsM5ufddM4">
 <meta name="theme-color" content="#080a14">
 <meta name="format-detection" content="telephone=no">
 <title>${esc(title)}</title>
