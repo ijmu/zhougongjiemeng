@@ -19,10 +19,11 @@ HEAD = os.path.join(ROOT, '_headers')
 
 
 def inline_scripts(html):
-    """取所有 <script> ... </script>（无 src 属性）的内容，按 CSP 规则计算哈希。
-    CSP 的哈希是对元素内容逐字节计算，不含 <script> 标签本身。"""
+    """取所有可执行内联 <script>（无 src、非数据块）的内容，按 CSP 规则计算哈希。
+    CSP 的哈希是对元素内容逐字节计算，不含 <script> 标签本身。
+    application/ld+json 是数据块、浏览器不执行，不进 script-src 哈希清单。"""
     out = []
-    for m in re.finditer(r'<script(?![^>]*\bsrc=)[^>]*>(.*?)</script>', html, re.S | re.I):
+    for m in re.finditer(r'<script(?![^>]*\bsrc=)(?![^>]*type="application/ld\+json")[^>]*>(.*?)</script>', html, re.S | re.I):
         out.append(m.group(1))
     return out
 

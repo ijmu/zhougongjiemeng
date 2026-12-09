@@ -33,6 +33,10 @@ const CATS = {
 };
 const GRADE = { '-2': '大凶', '-1': '凶', '0': '平', '1': '吉', '2': '大吉' };
 const GRADE_CLASS = { '-2': 'bad', '-1': 'bad', '0': 'neu', '1': 'good', '2': 'good' };
+/* 吉凶双编码：颜色之外再给形状符号 + 文字，色弱读者也能分辨档位 */
+const GRADE_MARK = { '-2': '✖', '-1': '▲', '0': '○', '1': '●', '2': '✦' };
+const GRADE_TONE = { '-2': 'gm2', '-1': 'gm1', '0': 'g0', '1': 'g1', '2': 'g2' };
+const SC_LABEL_TONE = { '倾向吉': 'g1', '吉中带慎': 'g0', '平稳': 'g0', '需留意': 'gm1' };
 /* 预兆维度 → 读者处境的框架句（每维三版，只做结构引导，不新增断语） */
 const TG_FRAME = {
   '财运': [
@@ -142,34 +146,95 @@ const ANALYTICS = `<!-- 统计埋点占位（等站点 ID 下发后启用，勿�
   免费备选：Cloudflare Web Analytics（控制台一键开启，无需改代码与 CSP）。
 -->`;
 
+/* 梦象页阅读层（2026-12-09 UI 优化）：移动端优先——正文 16.5px/1.75、段距 14px、
+   吸顶目录横滑、锚点 scroll-margin、吉凶色+形+字三编码、相关梦象卡片互链 */
 const PAGE_CSS = `<style>
 .crumb{font-size:12.5px;color:var(--dim2);margin:4px 0 14px}
-.crumb a{color:var(--dim);text-decoration:none}
+.crumb ol{display:flex;flex-wrap:wrap;gap:2px 6px;list-style:none;margin:0;padding:0}
+.crumb li+li::before{content:'›';margin-right:6px;color:var(--line2)}
+.crumb a{color:var(--dim);text-decoration:none;padding:4px 0}
 .crumb a:hover{color:var(--jade2)}
-.dream-page h1{font-family:var(--ffs);font-size:26px;margin:2px 0 10px;letter-spacing:.04em}
+.crumb [aria-current]{color:var(--gold2)}
+.dream-page{font-size:16.5px;line-height:1.75}
+.dream-page h1{font-family:var(--ffs);font-size:clamp(27px,7vw,34px);line-height:1.35;margin:2px 0 12px;letter-spacing:.03em;color:var(--gold2)}
+.dream-page h2{font-family:var(--ffs);font-size:20px;line-height:1.45;margin:30px 0 12px;padding-top:16px;border-top:1px solid var(--line);letter-spacing:.06em;scroll-margin-top:64px}
+.dream-page h2:first-of-type{border-top:0;padding-top:0}
+.dream-page p{margin:0 0 14px;line-height:1.78;color:#e6e4f0;overflow-wrap:break-word}
+.dream-page a{color:var(--jade2)}
+.toc{position:sticky;top:0;z-index:20;margin:0 -17px 18px;padding:10px 17px;background:rgba(11,10,18,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.toc-h{font-size:11px;letter-spacing:.22em;color:var(--dim2);margin:0 0 7px}
+.toc-row{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding-bottom:2px}
+.toc-row::-webkit-scrollbar{display:none}
+.toc a{flex:0 0 auto;font-size:13px;color:var(--dim);text-decoration:none;padding:7px 13px;border:1px solid var(--line);border-radius:999px;background:var(--card2);white-space:nowrap}
+.toc a.on,.toc a:hover{color:var(--jade2);border-color:var(--jaded)}
+.verdict-card{margin:0 0 18px;padding:16px;border-radius:var(--rs);border:1px solid var(--line2);background:linear-gradient(180deg,rgba(220,184,122,.08),rgba(127,216,196,.05))}
+.verdict-card .vc-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:9px}
+.verdict-card .vc-lead{font-family:var(--ffs);font-size:17px;line-height:1.65;color:var(--gold2);margin:0 0 9px}
+.verdict-card .vc-path{font-size:13.5px;line-height:1.7;color:var(--dim);margin:0}
 .grade-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 16px}
-.grade{font-family:var(--ffs);font-weight:700;font-size:15px;padding:4px 14px;border-radius:999px;border:1px solid var(--line2)}
-.grade.good{color:var(--good)} .grade.neu{color:var(--neu)} .grade.bad{color:var(--bad)}
-.alias{font-size:12.5px;color:var(--dim2)}
-.dream-page h2{font-family:var(--ffs);font-size:17.5px;margin:22px 0 10px;letter-spacing:.08em}
-.dream-page p{line-height:1.85;color:var(--txt)}
-.sc-list{list-style:none;padding:0;margin:0}
-.sc-list li{padding:11px 13px;margin:0 0 9px;background:var(--card2);border:1px solid var(--line);border-radius:var(--rs);line-height:1.75}
+.grade{font-family:var(--ffs);font-weight:700;font-size:15px;padding:5px 14px;border-radius:999px;border:1px solid currentColor;white-space:nowrap}
+.grade.good{color:var(--good);background:rgba(95,211,155,.1)} .grade.neu{color:var(--neu);background:rgba(220,184,122,.1)} .grade.bad{color:var(--bad);background:rgba(238,115,115,.1)}
+.gpill{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:600;padding:2px 9px;border-radius:999px;border:1px solid currentColor;white-space:nowrap}
+.gpill.g2{color:#4fd39b;background:rgba(79,211,155,.12)} .gpill.g1{color:#8fd8b0;background:rgba(143,216,176,.1)}
+.gpill.g0{color:var(--gold);background:rgba(220,184,122,.1)} .gpill.gm1{color:#e88f6d;background:rgba(232,143,109,.1)} .gpill.gm2{color:#ee7373;background:rgba(238,115,115,.12)}
+.alias{font-size:13px;color:var(--dim2)}
+.sc-list{list-style:none;padding:0;margin:0 0 6px}
+.sc-list li{padding:12px 14px;margin:0 0 10px;background:var(--card2);border:1px solid var(--line);border-radius:var(--rs);line-height:1.78;font-size:15.5px}
 .sc-list b{color:var(--jade2);font-family:var(--ffs)}
+.sc-list .sc-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:5px}
 .rel-grid{display:flex;flex-wrap:wrap;gap:8px}
-.rel-grid a{color:var(--txt);text-decoration:none;background:var(--card2);border:1px solid var(--line);border-radius:999px;padding:6px 13px;font-size:13.5px}
+.rel-grid a{color:var(--txt);text-decoration:none;background:var(--card2);border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:14px;min-height:40px;display:inline-flex;align-items:center}
 .rel-grid a:hover{border-color:var(--jaded);color:var(--jade2)}
-.ai-cta{display:block;text-align:center;margin:22px 0 4px;padding:14px;border-radius:var(--rs);border:1px solid var(--jaded);color:var(--jade2);text-decoration:none;font-family:var(--ffs);letter-spacing:.06em;background:rgba(127,216,196,.06)}
-.ai-note{font-size:12px;color:var(--dim2);text-align:center;line-height:1.7}
-.faq dt{font-weight:600;margin:14px 0 5px;color:var(--gold2)}
-.faq dd{margin:0;line-height:1.8;color:var(--dim)}
-.cat-list{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
-.cat-list a{display:flex;justify-content:space-between;gap:6px;color:var(--txt);text-decoration:none;background:var(--card2);border:1px solid var(--line);border-radius:var(--rs);padding:9px 12px;font-size:14px}
+.rel-cards{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin:0 0 6px}
+@media (min-width:560px){.rel-cards{grid-template-columns:repeat(4,1fr)}}
+.rel-card{display:flex;flex-direction:column;gap:6px;padding:13px 12px;border-radius:var(--rs);background:var(--card2);border:1px solid var(--line);text-decoration:none;min-height:76px}
+.rel-card:hover{border-color:var(--jaded)}
+.rel-card .rc-name{font-family:var(--ffs);font-size:16px;font-weight:600;color:var(--txt);letter-spacing:.04em}
+.rel-card .rc-meta{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.rel-card .rc-cat{font-size:11px;color:var(--dim2)}
+.pn-row{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:0 0 6px}
+.pn-row .rel-card .rc-dir{font-size:11px;color:var(--dim2);letter-spacing:.1em}
+.ai-cta{display:block;text-align:center;margin:22px 0 4px;padding:15px;border-radius:var(--rs);border:1px solid var(--jaded);color:var(--jade2);text-decoration:none;font-family:var(--ffs);font-size:16px;letter-spacing:.06em;background:rgba(127,216,196,.06);min-height:52px}
+.ai-note{font-size:12.5px;color:var(--dim2);text-align:center;line-height:1.7}
+.faq dt{font-weight:600;font-size:16px;margin:18px 0 6px;color:var(--gold2)}
+.faq dd{margin:0 0 4px;line-height:1.78;color:var(--dim);font-size:15.5px}
+.cat-list{list-style:none;padding:0;margin:0 0 8px;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.cat-list a{display:flex;justify-content:space-between;align-items:center;gap:6px;color:var(--txt);text-decoration:none;background:var(--card2);border:1px solid var(--line);border-radius:var(--rs);padding:10px 12px;font-size:15px;min-height:46px}
 .cat-list a:hover{border-color:var(--jaded)}
-.cat-list .g{font-size:11px;color:var(--dim2)}
+.cat-tabs{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;margin:0 -17px 14px;padding:4px 17px 8px}
+.cat-tabs::-webkit-scrollbar{display:none}
+.cat-tabs a{flex:0 0 auto;font-size:13.5px;color:var(--dim);text-decoration:none;padding:8px 14px;border:1px solid var(--line);border-radius:999px;background:var(--card2);white-space:nowrap;min-height:40px;display:inline-flex;align-items:center}
+.cat-tabs a.on{color:var(--jade2);border-color:var(--jaded);background:rgba(127,216,196,.1)}
+.grade-filter{display:flex;gap:7px;flex-wrap:wrap;margin:0 0 14px}
+.grade-filter button{font-family:var(--ff);font-size:13px;color:var(--dim);background:var(--card2);border:1px solid var(--line);border-radius:999px;padding:8px 14px;min-height:40px;cursor:pointer}
+.grade-filter button.on{color:var(--jade2);border-color:var(--jaded)}
+.cat-cards{display:grid;grid-template-columns:1fr;gap:9px;margin:0 0 6px}
+@media (min-width:560px){.cat-cards{grid-template-columns:1fr 1fr}}
+.cat-card{display:block;padding:15px;border-radius:var(--rs);background:var(--card2);border:1px solid var(--line);text-decoration:none}
+.cat-card:hover{border-color:var(--jaded)}
+.cat-card .cc-name{font-family:var(--ffs);font-size:18px;font-weight:700;color:var(--gold2);letter-spacing:.05em}
+.cat-card .cc-count{font-size:12px;color:var(--dim2);margin-left:8px}
+.cat-card .cc-eg{display:block;margin-top:7px;font-size:13px;line-height:1.7;color:var(--dim)}
+.dream-search{display:flex;gap:8px;margin:0 0 18px}
+.dream-search input{flex:1;min-width:0;background:var(--card3);color:var(--txt);border:1px solid var(--line2);border-radius:var(--rs);padding:12px 14px;font-size:16px;font-family:var(--ff);min-height:50px;-webkit-appearance:none;appearance:none}
+.dream-search button{flex:0 0 auto;border:0;border-radius:var(--rs);padding:0 20px;min-height:50px;font-family:var(--ffs);font-size:16px;font-weight:700;letter-spacing:.14em;color:#241a06;background:linear-gradient(160deg,var(--gold2),var(--gold));cursor:pointer}
+.to-top{position:fixed;right:16px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:30;width:46px;height:46px;border-radius:50%;border:1px solid var(--line2);background:rgba(20,18,32,.92);color:var(--gold2);font-size:19px;display:flex;align-items:center;justify-content:center;text-decoration:none;opacity:0;pointer-events:none;transition:opacity .2s}
+.to-top.show{opacity:1;pointer-events:auto}
 </style>`;
 
-function head({ title, desc, canonical, ld }) {
+const SEARCH_BOX = `<div class="dream-search" role="search">
+    <input type="search" data-dream-search placeholder="搜梦象，如 蛇、掉牙、考试" aria-label="搜索梦象" enterkeyhint="search">
+    <button type="button" data-dream-search-go>解梦</button>
+  </div>`;
+
+function crumbNav(items) {
+  const lis = items.map(([name, url], i) => i === items.length - 1
+    ? `<li><span aria-current="page">${esc(name)}</span></li>`
+    : `<li><a href="${url}">${esc(name)}</a></li>`).join('');
+  return `<nav class="crumb" aria-label="面包屑"><ol>${lis}</ol></nav>`;
+}
+
+function head({ title, desc, canonical, ld, section }) {
   return `<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
@@ -189,7 +254,14 @@ function head({ title, desc, canonical, ld }) {
 <meta property="og:image" content="${SITE}/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="周公解梦 · 梦境详解">
+<meta property="article:modified_time" content="${TODAY}">
+${section ? `<meta property="article:section" content="${esc(section)}">` : ''}
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="${esc(title)}">
+<meta name="twitter:description" content="${esc(desc)}">
+<meta name="twitter:image" content="${SITE}/og.png">
+<meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='88'>🌙</text></svg>">
 <link rel="stylesheet" href="/style.css">
@@ -205,10 +277,12 @@ ${ANALYTICS}
   <h1>周公解梦</h1>
   <p class="tag">梦境详解 · 逐象拆解</p>
 </header>
-<main>`;
+<main id="top">`;
 }
 
 const FOOT = `</main>
+<a class="to-top" href="#top" aria-label="回到顶部">↑</a>
+<script src="/js/dream-nav.js" defer></script>
 <footer>
   <p>本站内容为传统民俗解梦说法与心理学象征理论的<b>文化娱乐参考</b>，不构成任何医学、心理、投资、法律或人生决策建议。</p>
   <p>梦是大脑整理记忆与情绪的方式，它提示状态，不预告命运——真正决定走向的是你醒着时做的事。</p>
@@ -795,7 +869,11 @@ function symbolPage(e) {
       '@context': 'https://schema.org', '@type': 'Article',
       headline: `梦见${e.k}是什么意思`, description: desc, inLanguage: 'zh-CN',
       dateModified: TODAY, mainEntityOfPage: canonical,
+      image: `${SITE}/og.png`, articleSection: `${catName}类`,
+      keywords: [`梦见${e.k}`, ...(e.nm || []), ...(e.tg || [])].join(','),
+      wordCount: [...e.ct].length + [...e.ps].length + e.sc.reduce((n, s) => n + [...s.v].length, 0),
       author: { '@type': 'Organization', name: '周公解梦' },
+      publisher: { '@type': 'Organization', name: '周公解梦', url: SITE },
     },
     faqLd(qa),
     crumbLd([['周公解梦', '/'], ['解梦大全', '/dream/'], [`${catName}类`, catUrl(e.c)], [`梦见${e.k}`, symUrl(e)]]),
@@ -840,21 +918,39 @@ function symbolPage(e) {
       `<li><b>别名说法</b>　梦书收了 ${e.nm.length} 种叫法：${e.nm.map(esc).join('、')}，都归在「${esc(e.k)}」条下解。</li>`,
     ], htag(e, 'arc-nm')) : '',
   ].filter(Boolean);
-  return head({ title, desc, canonical, ld }) + `
-<nav class="crumb"><a href="/">周公解梦</a> › <a href="/dream/">解梦大全</a> › <a href="${catUrl(e.c)}">${catName}类</a> › 梦见${esc(e.k)}</nav>
+  const tocItems = [
+    ['archive', '小档案'], ['traditional', '传统断语'], ['scenarios', '情境分述'],
+    ['psychology', '心理象征'], ['daily', '醒后自问'], ['faq', '常见问题'], ['related', '相关梦象'],
+  ];
+  return head({ title, desc, canonical, ld, section: `${catName}类` }) + `
+${crumbNav([['周公解梦', '/'], ['解梦大全', '/dream/'], [`${catName}类`, catUrl(e.c)], [`梦见${e.k}`, symUrl(e)]])}
 <article class="card dream-page">
   <h1>梦见${esc(e.k)}是什么意思</h1>
-  <div class="grade-row">
-    <span class="grade ${gc}">吉凶倾向 · ${grade}</span>
-    ${(e.tg || []).map(t => `<span class="chip ghost">${esc(t)}</span>`).join('')}
-    ${e.nm && e.nm.length ? `<span class="alias">也作：${e.nm.map(esc).join('、')}</span>` : ''}
+  <div class="verdict-card">
+    <div class="vc-top">
+      <span class="grade ${gc}">${GRADE_MARK[String(e.g)]} 民俗倾向 · ${grade}</span>
+      ${(e.tg || []).map(t => `<span class="chip ghost">${esc(t)}</span>`).join('')}
+      ${e.nm && e.nm.length ? `<span class="alias">也作：${e.nm.map(esc).join('、')}</span>` : ''}
+    </div>
+    <p class="vc-lead">${esc(firstSent(e.ct))}</p>
+    <p class="vc-path">${esc(pick([
+      `先到「情境分述」对号：${e.sc.map(s => s.s).join('、')}，${e.sc.length} 种情形读法不同；对上了再细读断语。吉凶为传统说法倾向，不预告结果。`,
+      `读法：先认情境（${e.sc.map(s => s.s).join('、')}），再读传统断语与心理象征。「${grade}」只是民俗归类，细节在情境里。`,
+      `本条共 ${e.sc.length} 种情境（${e.sc.map(s => s.s).join('、')}）：先挑与你梦境画面最像的一条，再看逐句拆读。倾向「${grade}」供参考，不作预告。`,
+    ], htag(e, 'vc-path')))}</p>
   </div>
+  <nav class="toc" aria-label="本页目录">
+    <p class="toc-h">本页目录</p>
+    <div class="toc-row">
+${tocItems.map(([id, label]) => `      <a href="#${id}">${label}</a>`).join('\n')}
+    </div>
+  </nav>
   <p>${esc(weave(e, 'intro', pick(INTRO_VARIANTS, htag(e, 'intro'))(e)))}</p>
-  <h2>梦象小档案</h2>
+  <h2 id="archive">梦象小档案</h2>
   <ul class="sc-list">
 ${archive.map(a => `    ${a}`).join('\n')}
   </ul>
-  <h2>传统断语</h2>
+  <h2 id="traditional">传统断语</h2>
   <p>${esc(e.ct)}</p>
   <p>${esc(pick(CAT_LENS[e.c], htag(e, 'lens'))(e))}</p>
   <h2>断语逐句拆读</h2>
@@ -867,9 +963,9 @@ ${archive.map(a => `    ${a}`).join('\n')}
 ${gloss.map(g => `    <li>${esc(g)}</li>`).join('\n')}
   </ul>
   ${alias.length ? `<h2>传统解法变体</h2>\n  <ul class="sc-list">\n${alias.map(a => `    <li>${esc(a)}</li>`).join('\n')}\n  </ul>` : ''}
-  <h2>情境分述</h2>
+  <h2 id="scenarios">情境分述</h2>
   <ul class="sc-list">
-${e.sc.map(s => `    <li><b>梦见${esc(s.s)}</b>　${esc(s.v)}</li>`).join('\n')}
+${e.sc.map((s, i) => `    <li><span class="sc-head"><b>梦见${esc(s.s)}</b><span class="gpill ${SC_LABEL_TONE[scLabels[i]]}">${scLabels[i]}</span></span>${esc(s.v)}</li>`).join('\n')}
   </ul>
   <h2>情境吉凶对照</h2>
   <p>${esc(pick([
@@ -890,13 +986,13 @@ ${e.sc.map((s, i) => `    <li><b>${esc(s.s)}</b>　${scLabels[i]}——${esc(fir
   <ul class="sc-list">
 ${deep.map(d => `    <li>${esc(d)}</li>`).join('\n')}
   </ul>
-  <h2>心理象征</h2>
+  <h2 id="psychology">心理象征</h2>
   <p>${esc(e.ps)}</p>
   <h2>心理象征逐句拆读</h2>
   <ul class="sc-list">
 ${psG.map(g => `    <li>${esc(g)}</li>`).join('\n')}
   </ul>
-  <h2>落到日常：醒后自问</h2>
+  <h2 id="daily">落到日常：醒后自问</h2>
 ${tgPrompts.map((p, pi) => `  <p>${esc(weave(e, 'prompt' + pi, p))}</p>`).join('\n')}
   <p>${esc(pick([
     `把上面几个问题在心里过一遍，再回头看情境分述——你会发现与自己梦境最贴的那一条，往往也最贴近你醒着时的处境。这正是梦的用处：它不预告命运，它照状态。`,
@@ -932,7 +1028,7 @@ ${scXref.map((p, si) => `  <p>${esc(weave(e, 'scxref' + si, p))}</p>`).join('\n'
 ${aliasD.map((p, ai) => `  <p>${esc(weave(e, 'aliasd' + ai, p))}</p>`).join('\n')}
   <h2>梦象谱系</h2>
 ${lineage.map((p, li) => `  <p>${esc(weave(e, 'lin' + li, p))}</p>`).join('\n')}
-  <h2>常见问题</h2>
+  <h2 id="faq">常见问题</h2>
   <dl class="faq">
 ${qa.map(([q, a], qi) => `    <dt>${esc(q)}</dt><dd>${esc(weave(e, 'faq' + qi, a))}</dd>`).join('\n')}
   </dl>
@@ -941,13 +1037,14 @@ ${qa.map(([q, a], qi) => `    <dt>${esc(q)}</dt><dd>${esc(weave(e, 'faq' + qi, a
     `在${catName}类梦书序里，「${e.k}」${nb.prev ? `前一位是「${nb.prev.k}」（${GRADE[String(nb.prev.g)]}）` : '排在最前'}${nb.next ? `，后一位是「${nb.next.k}」（${GRADE[String(nb.next.g)]}）` : '，排在最后'}。相邻意象常在同一场梦里连着出现，顺手对照看看：`,
     `翻梦书时「${e.k}」的邻居值得一并看：${nb.prev ? `前面是「${nb.prev.k}」（倾向${GRADE[String(nb.prev.g)]}）` : '它排在本类最前'}${nb.next ? `，后面是「${nb.next.k}」（倾向${GRADE[String(nb.next.g)]}）` : '，它排在本类最后'}。一场梦里常有两三个意象连着登场，邻居条目能帮你把整场梦读全：`,
   ], htag(e, 'neighbors')))}</p>
-  <div class="rel-grid">
-${[nb.prev, nb.next].filter(Boolean).map(r => `    <a href="${symUrl(r)}">梦见${esc(r.k)}</a>`).join('\n')}
+  <div class="pn-row">
+${[nb.prev, nb.next].map((r, i) => r ? `    <a class="rel-card" href="${symUrl(r)}"><span class="rc-dir">${i === 0 ? '← 上一条' : '下一条 →'}</span><span class="rc-name">梦见${esc(r.k)}</span><span class="rc-meta"><span class="gpill ${GRADE_TONE[String(r.g)]}">${GRADE_MARK[String(r.g)]} ${GRADE[String(r.g)]}</span></span></a>` : `    <span class="rel-card" aria-hidden="true"><span class="rc-dir">${i === 0 ? '← 上一条' : '下一条 →'}</span><span class="rc-name">已到${i === 0 ? '类首' : '类尾'}</span></span>`).join('\n')}
   </div>
-  <h2>相关梦象</h2>
-  <div class="rel-grid">
-${rel.map(r => `    <a href="${symUrl(r)}">梦见${esc(r.k)}</a>`).join('\n')}
+  <h2 id="related">相关梦象</h2>
+  <div class="rel-cards">
+${rel.map(r => `    <a class="rel-card" href="${symUrl(r)}"><span class="rc-name">梦见${esc(r.k)}</span><span class="rc-meta"><span class="gpill ${GRADE_TONE[String(r.g)]}">${GRADE_MARK[String(r.g)]} ${GRADE[String(r.g)]}</span><span class="rc-cat">${CATS[r.c]}类</span></span></a>`).join('\n')}
   </div>
+  ${SEARCH_BOX}
   <p>${esc(weave(e, 'editor', edNote))}</p>
   <h2>梦书原文附录</h2>
   <p>${esc(pick([
@@ -967,20 +1064,37 @@ function categoryPage(c) {
   const canonical = SITE + catUrl(c);
   const ld = [
     {
-      '@context': 'https://schema.org', '@type': 'ItemList', name: title,
-      numberOfItems: list.length,
-      itemListElement: list.slice(0, 50).map((e, i) => ({ '@type': 'ListItem', position: i + 1, name: `梦见${e.k}`, url: SITE + symUrl(e) })),
+      '@context': 'https://schema.org', '@type': 'CollectionPage', name: title, description: desc,
+      inLanguage: 'zh-CN', dateModified: TODAY, url: canonical,
+      mainEntity: {
+        '@type': 'ItemList', numberOfItems: list.length,
+        itemListElement: list.slice(0, 50).map((e, i) => ({ '@type': 'ListItem', position: i + 1, name: `梦见${e.k}`, url: SITE + symUrl(e) })),
+      },
     },
     crumbLd([['周公解梦', '/'], ['解梦大全', '/dream/'], [`${catName}类`, catUrl(c)]]),
   ];
-  return head({ title, desc, canonical, ld }) + `
-<nav class="crumb"><a href="/">周公解梦</a> › <a href="/dream/">解梦大全</a> › ${catName}类</nav>
+  const groups = [
+    ['good', '偏吉', list.filter(e => e.g > 0)],
+    ['neu', '平稳', list.filter(e => e.g === 0)],
+    ['bad', '偏凶', list.filter(e => e.g < 0)],
+  ].filter(([, , g]) => g.length);
+  return head({ title, desc, canonical, ld, section: `${catName}类` }) + `
+${crumbNav([['周公解梦', '/'], ['解梦大全', '/dream/'], [`${catName}类`, catUrl(c)]])}
 <article class="card dream-page">
   <h1>${catName}类梦象大全</h1>
-  <p>梦书${catName}类共收录 ${list.length} 个梦象。点开任意一项，看传统断语、心理象征与情境分述；想整段解梦，可回到<a href="/">在线解梦</a>把梦说完整。</p>
-  <ul class="cat-list">
-${list.map(e => `    <li><a href="${symUrl(e)}"><span>梦见${esc(e.k)}</span><span class="g">${GRADE[String(e.g)]}</span></a></li>`).join('\n')}
-  </ul>
+  <p>梦书${catName}类共收录 ${list.length} 个梦象（${groups.map(([, n, g]) => `${n} ${g.length} 象`).join('、')}）。点开任意一项，看传统断语、心理象征与情境分述；想整段解梦，可回到<a href="/">在线解梦</a>把梦说完整。</p>
+  ${SEARCH_BOX}
+  <nav class="cat-tabs" aria-label="梦象分类">
+${Object.keys(CATS).map(x => `    <a href="${catUrl(x)}"${x === c ? ' class="on" aria-current="page"' : ''}>${CATS[x]}类</a>`).join('\n')}
+  </nav>
+  <div class="grade-filter" role="group" aria-label="按民俗倾向筛选">
+    <button type="button" data-grade-filter="all" class="on">全部 ${list.length}</button>
+${groups.map(([key, n, g]) => `    <button type="button" data-grade-filter="${key}">${n} ${g.length}</button>`).join('\n')}
+  </div>
+${groups.map(([key, n, g]) => `  <h2 id="grade-${key}">${n}（${g.length} 象）</h2>
+  <ul class="cat-list" data-grade-group="${key}">
+${g.map(e => `    <li><a href="${symUrl(e)}"><span>梦见${esc(e.k)}</span><span class="gpill ${GRADE_TONE[String(e.g)]}">${GRADE_MARK[String(e.g)]} ${GRADE[String(e.g)]}</span></a></li>`).join('\n')}
+  </ul>`).join('\n')}
   <h2>其他分类</h2>
   <div class="rel-grid">
 ${Object.keys(CATS).filter(x => x !== c).map(x => `    <a href="${catUrl(x)}">${CATS[x]}类</a>`).join('\n')}
@@ -995,22 +1109,31 @@ function hubPage() {
   const desc = `周公解梦梦象索引：${entries.length} 个梦象按动物、人物、身体、自然等 12 类编排，逐象传统断语与心理学象征双线解读，附热门梦象入口。`;
   const canonical = SITE + '/dream/';
   const ld = [
-    { '@context': 'https://schema.org', '@type': 'CollectionPage', name: title, description: desc, inLanguage: 'zh-CN', dateModified: TODAY },
+    { '@context': 'https://schema.org', '@type': 'CollectionPage', name: title, description: desc, inLanguage: 'zh-CN', dateModified: TODAY, url: canonical },
+    {
+      '@context': 'https://schema.org', '@type': 'WebSite', name: '周公解梦', url: SITE, inLanguage: 'zh-CN',
+      potentialAction: { '@type': 'SearchAction', target: { '@type': 'EntryPoint', urlTemplate: `${SITE}/?q={search_term_string}` }, 'query-input': 'required name=search_term_string' },
+    },
+    {
+      '@context': 'https://schema.org', '@type': 'ItemList', name: '热门梦象', numberOfItems: HOTLIST.length,
+      itemListElement: HOTLIST.map(({ label, e }, i) => ({ '@type': 'ListItem', position: i + 1, name: `梦见${label}`, url: SITE + symUrl(e) })),
+    },
     crumbLd([['周公解梦', '/'], ['解梦大全', '/dream/']]),
   ];
   return head({ title, desc, canonical, ld }) + `
-<nav class="crumb"><a href="/">周公解梦</a> › 解梦大全</nav>
+${crumbNav([['周公解梦', '/'], ['解梦大全', '/dream/']])}
 <article class="card dream-page">
   <h1>解梦大全</h1>
   <p>梦书共收录 ${entries.length} 个梦象、${entries.reduce((n, e) => n + (e.nm || []).length, 0)} 个别名说法，按 12 类编排。每项含传统断语、心理象征与情境分述。想整段解梦，回到<a href="/">在线解梦</a>把梦见的写下来即可。</p>
+  ${SEARCH_BOX}
   <h2>热门梦象</h2>
-  <div class="rel-grid">
-${HOTLIST.map(({ label, e }) => `    <a href="${symUrl(e)}">梦见${esc(label)}</a>`).join('\n')}
+  <div class="rel-cards">
+${HOTLIST.slice(0, 12).map(({ label, e }) => `    <a class="rel-card" href="${symUrl(e)}"><span class="rc-name">梦见${esc(label)}</span><span class="rc-meta"><span class="gpill ${GRADE_TONE[String(e.g)]}">${GRADE_MARK[String(e.g)]} ${GRADE[String(e.g)]}</span><span class="rc-cat">${CATS[e.c]}类</span></span></a>`).join('\n')}
   </div>
   <h2>按分类翻梦书</h2>
-  <ul class="cat-list">
-${Object.keys(CATS).map(c => `    <li><a href="${catUrl(c)}"><span>${CATS[c]}类</span><span class="g">${byCat[c].length} 象</span></a></li>`).join('\n')}
-  </ul>
+  <div class="cat-cards">
+${Object.keys(CATS).map(c => `    <a class="cat-card" href="${catUrl(c)}"><span class="cc-name">${CATS[c]}类</span><span class="cc-count">${byCat[c].length} 象</span><span class="cc-eg">如：${byCat[c].slice(0, 4).map(e => `梦见${esc(e.k)}`).join('、')}…</span></a>`).join('\n')}
+  </div>
 </article>
 ` + FOOT;
 }
@@ -1047,14 +1170,14 @@ const idxPath = join(WEB, 'index.html');
 let idx = readFileSync(idxPath, 'utf8');
 const navBlock = `<!-- longtail-nav:start -->
   <section class="card" id="card-dream-index">
-    <div class="card-h"><span class="ci">索</span><h2>解梦大全</h2><span class="hint">${entries.length} 个梦象 · 静态索引页</span></div>
-    <p class="tip">不想打字也可以按梦象查：下面是热门梦象与 12 个分类入口，每项都有独立详解页（传统断语 + 心理象征 + 情境分述）。</p>
-    <div class="quick">
-${HOTLIST.slice(0, 12).map(({ label, e }) => `      <a class="qk" href="${symUrl(e)}" style="text-decoration:none;display:inline-block">梦见${esc(label)}</a>`).join('\n')}
+    <div class="card-h"><span class="ci">索</span><h2>解梦大全</h2><span class="hint">${entries.length} 个梦象 · 独立详解页</span></div>
+    <p class="tip">不想打字也可以按梦象查：每项都有独立详解页（传统断语 + 心理象征 + 情境分述），点开即读。</p>
+    <div class="dream-index-grid">
+${HOTLIST.slice(0, 12).map(({ label, e }) => `      <a class="di-card" href="${symUrl(e)}"><span class="di-name">梦见${esc(label)}</span><span class="di-meta">${GRADE_MARK[String(e.g)]} ${GRADE[String(e.g)]} · ${CATS[e.c]}类</span></a>`).join('\n')}
     </div>
-    <div class="quick">
-${Object.keys(CATS).map(c => `      <a class="qk" href="${catUrl(c)}" style="text-decoration:none;display:inline-block">${CATS[c]}类</a>`).join('\n')}
-      <a class="qk" href="/dream/" style="text-decoration:none;display:inline-block">全部梦象 →</a>
+    <div class="dream-index-cats">
+${Object.keys(CATS).map(c => `      <a class="di-cat" href="${catUrl(c)}">${CATS[c]}类 <span>${byCat[c].length}</span></a>`).join('\n')}
+      <a class="di-cat di-all" href="/dream/">全部梦象 →</a>
     </div>
   </section>
 <!-- longtail-nav:end -->`;

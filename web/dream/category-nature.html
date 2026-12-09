@@ -17,37 +17,91 @@
 <meta property="og:image" content="https://useai.us.ci/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="周公解梦 · 梦境详解">
+<meta property="article:modified_time" content="2026-12-09">
+<meta property="article:section" content="天象自然类">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="天象自然类梦象大全_周公解梦">
+<meta name="twitter:description" content="周公解梦天象自然类共收录101个梦象：梦见宝石、梦见暴雪、梦见冰、梦见冰雹、梦见冰川、梦见冰凌、梦见冰山、梦见彩虹等，逐象传统断语与心理学象征双线解读。">
+<meta name="twitter:image" content="https://useai.us.ci/og.png">
+<meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='88'>🌙</text></svg>">
 <link rel="stylesheet" href="/style.css">
 <style>
 .crumb{font-size:12.5px;color:var(--dim2);margin:4px 0 14px}
-.crumb a{color:var(--dim);text-decoration:none}
+.crumb ol{display:flex;flex-wrap:wrap;gap:2px 6px;list-style:none;margin:0;padding:0}
+.crumb li+li::before{content:'›';margin-right:6px;color:var(--line2)}
+.crumb a{color:var(--dim);text-decoration:none;padding:4px 0}
 .crumb a:hover{color:var(--jade2)}
-.dream-page h1{font-family:var(--ffs);font-size:26px;margin:2px 0 10px;letter-spacing:.04em}
+.crumb [aria-current]{color:var(--gold2)}
+.dream-page{font-size:16.5px;line-height:1.75}
+.dream-page h1{font-family:var(--ffs);font-size:clamp(27px,7vw,34px);line-height:1.35;margin:2px 0 12px;letter-spacing:.03em;color:var(--gold2)}
+.dream-page h2{font-family:var(--ffs);font-size:20px;line-height:1.45;margin:30px 0 12px;padding-top:16px;border-top:1px solid var(--line);letter-spacing:.06em;scroll-margin-top:64px}
+.dream-page h2:first-of-type{border-top:0;padding-top:0}
+.dream-page p{margin:0 0 14px;line-height:1.78;color:#e6e4f0;overflow-wrap:break-word}
+.dream-page a{color:var(--jade2)}
+.toc{position:sticky;top:0;z-index:20;margin:0 -17px 18px;padding:10px 17px;background:rgba(11,10,18,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.toc-h{font-size:11px;letter-spacing:.22em;color:var(--dim2);margin:0 0 7px}
+.toc-row{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding-bottom:2px}
+.toc-row::-webkit-scrollbar{display:none}
+.toc a{flex:0 0 auto;font-size:13px;color:var(--dim);text-decoration:none;padding:7px 13px;border:1px solid var(--line);border-radius:999px;background:var(--card2);white-space:nowrap}
+.toc a.on,.toc a:hover{color:var(--jade2);border-color:var(--jaded)}
+.verdict-card{margin:0 0 18px;padding:16px;border-radius:var(--rs);border:1px solid var(--line2);background:linear-gradient(180deg,rgba(220,184,122,.08),rgba(127,216,196,.05))}
+.verdict-card .vc-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:9px}
+.verdict-card .vc-lead{font-family:var(--ffs);font-size:17px;line-height:1.65;color:var(--gold2);margin:0 0 9px}
+.verdict-card .vc-path{font-size:13.5px;line-height:1.7;color:var(--dim);margin:0}
 .grade-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 16px}
-.grade{font-family:var(--ffs);font-weight:700;font-size:15px;padding:4px 14px;border-radius:999px;border:1px solid var(--line2)}
-.grade.good{color:var(--good)} .grade.neu{color:var(--neu)} .grade.bad{color:var(--bad)}
-.alias{font-size:12.5px;color:var(--dim2)}
-.dream-page h2{font-family:var(--ffs);font-size:17.5px;margin:22px 0 10px;letter-spacing:.08em}
-.dream-page p{line-height:1.85;color:var(--txt)}
-.sc-list{list-style:none;padding:0;margin:0}
-.sc-list li{padding:11px 13px;margin:0 0 9px;background:var(--card2);border:1px solid var(--line);border-radius:var(--rs);line-height:1.75}
+.grade{font-family:var(--ffs);font-weight:700;font-size:15px;padding:5px 14px;border-radius:999px;border:1px solid currentColor;white-space:nowrap}
+.grade.good{color:var(--good);background:rgba(95,211,155,.1)} .grade.neu{color:var(--neu);background:rgba(220,184,122,.1)} .grade.bad{color:var(--bad);background:rgba(238,115,115,.1)}
+.gpill{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:600;padding:2px 9px;border-radius:999px;border:1px solid currentColor;white-space:nowrap}
+.gpill.g2{color:#4fd39b;background:rgba(79,211,155,.12)} .gpill.g1{color:#8fd8b0;background:rgba(143,216,176,.1)}
+.gpill.g0{color:var(--gold);background:rgba(220,184,122,.1)} .gpill.gm1{color:#e88f6d;background:rgba(232,143,109,.1)} .gpill.gm2{color:#ee7373;background:rgba(238,115,115,.12)}
+.alias{font-size:13px;color:var(--dim2)}
+.sc-list{list-style:none;padding:0;margin:0 0 6px}
+.sc-list li{padding:12px 14px;margin:0 0 10px;background:var(--card2);border:1px solid var(--line);border-radius:var(--rs);line-height:1.78;font-size:15.5px}
 .sc-list b{color:var(--jade2);font-family:var(--ffs)}
+.sc-list .sc-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:5px}
 .rel-grid{display:flex;flex-wrap:wrap;gap:8px}
-.rel-grid a{color:var(--txt);text-decoration:none;background:var(--card2);border:1px solid var(--line);border-radius:999px;padding:6px 13px;font-size:13.5px}
+.rel-grid a{color:var(--txt);text-decoration:none;background:var(--card2);border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:14px;min-height:40px;display:inline-flex;align-items:center}
 .rel-grid a:hover{border-color:var(--jaded);color:var(--jade2)}
-.ai-cta{display:block;text-align:center;margin:22px 0 4px;padding:14px;border-radius:var(--rs);border:1px solid var(--jaded);color:var(--jade2);text-decoration:none;font-family:var(--ffs);letter-spacing:.06em;background:rgba(127,216,196,.06)}
-.ai-note{font-size:12px;color:var(--dim2);text-align:center;line-height:1.7}
-.faq dt{font-weight:600;margin:14px 0 5px;color:var(--gold2)}
-.faq dd{margin:0;line-height:1.8;color:var(--dim)}
-.cat-list{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
-.cat-list a{display:flex;justify-content:space-between;gap:6px;color:var(--txt);text-decoration:none;background:var(--card2);border:1px solid var(--line);border-radius:var(--rs);padding:9px 12px;font-size:14px}
+.rel-cards{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin:0 0 6px}
+@media (min-width:560px){.rel-cards{grid-template-columns:repeat(4,1fr)}}
+.rel-card{display:flex;flex-direction:column;gap:6px;padding:13px 12px;border-radius:var(--rs);background:var(--card2);border:1px solid var(--line);text-decoration:none;min-height:76px}
+.rel-card:hover{border-color:var(--jaded)}
+.rel-card .rc-name{font-family:var(--ffs);font-size:16px;font-weight:600;color:var(--txt);letter-spacing:.04em}
+.rel-card .rc-meta{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.rel-card .rc-cat{font-size:11px;color:var(--dim2)}
+.pn-row{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:0 0 6px}
+.pn-row .rel-card .rc-dir{font-size:11px;color:var(--dim2);letter-spacing:.1em}
+.ai-cta{display:block;text-align:center;margin:22px 0 4px;padding:15px;border-radius:var(--rs);border:1px solid var(--jaded);color:var(--jade2);text-decoration:none;font-family:var(--ffs);font-size:16px;letter-spacing:.06em;background:rgba(127,216,196,.06);min-height:52px}
+.ai-note{font-size:12.5px;color:var(--dim2);text-align:center;line-height:1.7}
+.faq dt{font-weight:600;font-size:16px;margin:18px 0 6px;color:var(--gold2)}
+.faq dd{margin:0 0 4px;line-height:1.78;color:var(--dim);font-size:15.5px}
+.cat-list{list-style:none;padding:0;margin:0 0 8px;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.cat-list a{display:flex;justify-content:space-between;align-items:center;gap:6px;color:var(--txt);text-decoration:none;background:var(--card2);border:1px solid var(--line);border-radius:var(--rs);padding:10px 12px;font-size:15px;min-height:46px}
 .cat-list a:hover{border-color:var(--jaded)}
-.cat-list .g{font-size:11px;color:var(--dim2)}
+.cat-tabs{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;margin:0 -17px 14px;padding:4px 17px 8px}
+.cat-tabs::-webkit-scrollbar{display:none}
+.cat-tabs a{flex:0 0 auto;font-size:13.5px;color:var(--dim);text-decoration:none;padding:8px 14px;border:1px solid var(--line);border-radius:999px;background:var(--card2);white-space:nowrap;min-height:40px;display:inline-flex;align-items:center}
+.cat-tabs a.on{color:var(--jade2);border-color:var(--jaded);background:rgba(127,216,196,.1)}
+.grade-filter{display:flex;gap:7px;flex-wrap:wrap;margin:0 0 14px}
+.grade-filter button{font-family:var(--ff);font-size:13px;color:var(--dim);background:var(--card2);border:1px solid var(--line);border-radius:999px;padding:8px 14px;min-height:40px;cursor:pointer}
+.grade-filter button.on{color:var(--jade2);border-color:var(--jaded)}
+.cat-cards{display:grid;grid-template-columns:1fr;gap:9px;margin:0 0 6px}
+@media (min-width:560px){.cat-cards{grid-template-columns:1fr 1fr}}
+.cat-card{display:block;padding:15px;border-radius:var(--rs);background:var(--card2);border:1px solid var(--line);text-decoration:none}
+.cat-card:hover{border-color:var(--jaded)}
+.cat-card .cc-name{font-family:var(--ffs);font-size:18px;font-weight:700;color:var(--gold2);letter-spacing:.05em}
+.cat-card .cc-count{font-size:12px;color:var(--dim2);margin-left:8px}
+.cat-card .cc-eg{display:block;margin-top:7px;font-size:13px;line-height:1.7;color:var(--dim)}
+.dream-search{display:flex;gap:8px;margin:0 0 18px}
+.dream-search input{flex:1;min-width:0;background:var(--card3);color:var(--txt);border:1px solid var(--line2);border-radius:var(--rs);padding:12px 14px;font-size:16px;font-family:var(--ff);min-height:50px;-webkit-appearance:none;appearance:none}
+.dream-search button{flex:0 0 auto;border:0;border-radius:var(--rs);padding:0 20px;min-height:50px;font-family:var(--ffs);font-size:16px;font-weight:700;letter-spacing:.14em;color:#241a06;background:linear-gradient(160deg,var(--gold2),var(--gold));cursor:pointer}
+.to-top{position:fixed;right:16px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:30;width:46px;height:46px;border-radius:50%;border:1px solid var(--line2);background:rgba(20,18,32,.92);color:var(--gold2);font-size:19px;display:flex;align-items:center;justify-content:center;text-decoration:none;opacity:0;pointer-events:none;transition:opacity .2s}
+.to-top.show{opacity:1;pointer-events:auto}
 </style>
-<script type="application/ld+json">[{"@context":"https://schema.org","@type":"ItemList","name":"天象自然类梦象大全_周公解梦","numberOfItems":101,"itemListElement":[{"@type":"ListItem","position":1,"name":"梦见宝石","url":"https://useai.us.ci/dream/%E5%AE%9D%E7%9F%B3.html"},{"@type":"ListItem","position":2,"name":"梦见暴雪","url":"https://useai.us.ci/dream/%E6%9A%B4%E9%9B%AA.html"},{"@type":"ListItem","position":3,"name":"梦见冰","url":"https://useai.us.ci/dream/%E5%86%B0.html"},{"@type":"ListItem","position":4,"name":"梦见冰雹","url":"https://useai.us.ci/dream/%E5%86%B0%E9%9B%B9.html"},{"@type":"ListItem","position":5,"name":"梦见冰川","url":"https://useai.us.ci/dream/%E5%86%B0%E5%B7%9D.html"},{"@type":"ListItem","position":6,"name":"梦见冰凌","url":"https://useai.us.ci/dream/%E5%86%B0%E5%87%8C.html"},{"@type":"ListItem","position":7,"name":"梦见冰山","url":"https://useai.us.ci/dream/%E5%86%B0%E5%B1%B1.html"},{"@type":"ListItem","position":8,"name":"梦见彩虹","url":"https://useai.us.ci/dream/%E5%BD%A9%E8%99%B9.html"},{"@type":"ListItem","position":9,"name":"梦见草原","url":"https://useai.us.ci/dream/%E8%8D%89%E5%8E%9F.html"},{"@type":"ListItem","position":10,"name":"梦见潮水","url":"https://useai.us.ci/dream/%E6%BD%AE%E6%B0%B4.html"},{"@type":"ListItem","position":11,"name":"梦见春","url":"https://useai.us.ci/dream/%E6%98%A5.html"},{"@type":"ListItem","position":12,"name":"梦见大地","url":"https://useai.us.ci/dream/%E5%A4%A7%E5%9C%B0.html"},{"@type":"ListItem","position":13,"name":"梦见岛屿","url":"https://useai.us.ci/dream/%E5%B2%9B%E5%B1%BF.html"},{"@type":"ListItem","position":14,"name":"梦见地震","url":"https://useai.us.ci/dream/%E5%9C%B0%E9%9C%87.html"},{"@type":"ListItem","position":15,"name":"梦见堤坝","url":"https://useai.us.ci/dream/%E5%A0%A4%E5%9D%9D.html"},{"@type":"ListItem","position":16,"name":"梦见冬","url":"https://useai.us.ci/dream/%E5%86%AC.html"},{"@type":"ListItem","position":17,"name":"梦见洞穴","url":"https://useai.us.ci/dream/%E6%B4%9E%E7%A9%B4.html"},{"@type":"ListItem","position":18,"name":"梦见风","url":"https://useai.us.ci/dream/%E9%A3%8E.html"},{"@type":"ListItem","position":19,"name":"梦见干旱","url":"https://useai.us.ci/dream/%E5%B9%B2%E6%97%B1.html"},{"@type":"ListItem","position":20,"name":"梦见港湾","url":"https://useai.us.ci/dream/%E6%B8%AF%E6%B9%BE.html"},{"@type":"ListItem","position":21,"name":"梦见光芒","url":"https://useai.us.ci/dream/%E5%85%89%E8%8A%92.html"},{"@type":"ListItem","position":22,"name":"梦见海","url":"https://useai.us.ci/dream/%E6%B5%B7.html"},{"@type":"ListItem","position":23,"name":"梦见海啸","url":"https://useai.us.ci/dream/%E6%B5%B7%E5%95%B8.html"},{"@type":"ListItem","position":24,"name":"梦见寒潮","url":"https://useai.us.ci/dream/%E5%AF%92%E6%BD%AE.html"},{"@type":"ListItem","position":25,"name":"梦见河","url":"https://useai.us.ci/dream/%E6%B2%B3.html"},{"@type":"ListItem","position":26,"name":"梦见河口","url":"https://useai.us.ci/dream/%E6%B2%B3%E5%8F%A3.html"},{"@type":"ListItem","position":27,"name":"梦见黑暗","url":"https://useai.us.ci/dream/%E9%BB%91%E6%9A%97.html"},{"@type":"ListItem","position":28,"name":"梦见洪水","url":"https://useai.us.ci/dream/%E6%B4%AA%E6%B0%B4.html"},{"@type":"ListItem","position":29,"name":"梦见湖","url":"https://useai.us.ci/dream/%E6%B9%96.html"},{"@type":"ListItem","position":30,"name":"梦见荒原","url":"https://useai.us.ci/dream/%E8%8D%92%E5%8E%9F.html"},{"@type":"ListItem","position":31,"name":"梦见黄金","url":"https://useai.us.ci/dream/%E9%BB%84%E9%87%91.html"},{"@type":"ListItem","position":32,"name":"梦见火","url":"https://useai.us.ci/dream/%E7%81%AB.html"},{"@type":"ListItem","position":33,"name":"梦见火山","url":"https://useai.us.ci/dream/%E7%81%AB%E5%B1%B1.html"},{"@type":"ListItem","position":34,"name":"梦见火灾","url":"https://useai.us.ci/dream/%E7%81%AB%E7%81%BE.html"},{"@type":"ListItem","position":35,"name":"梦见极光","url":"https://useai.us.ci/dream/%E6%9E%81%E5%85%89.html"},{"@type":"ListItem","position":36,"name":"梦见礁石","url":"https://useai.us.ci/dream/%E7%A4%81%E7%9F%B3.html"},{"@type":"ListItem","position":37,"name":"梦见井","url":"https://useai.us.ci/dream/%E4%BA%95.html"},{"@type":"ListItem","position":38,"name":"梦见空气","url":"https://useai.us.ci/dream/%E7%A9%BA%E6%B0%94.html"},{"@type":"ListItem","position":39,"name":"梦见矿石","url":"https://useai.us.ci/dream/%E7%9F%BF%E7%9F%B3.html"},{"@type":"ListItem","position":40,"name":"梦见雷","url":"https://useai.us.ci/dream/%E9%9B%B7.html"},{"@type":"ListItem","position":41,"name":"梦见雷电交加","url":"https://useai.us.ci/dream/%E9%9B%B7%E7%94%B5%E4%BA%A4%E5%8A%A0.html"},{"@type":"ListItem","position":42,"name":"梦见流星","url":"https://useai.us.ci/dream/%E6%B5%81%E6%98%9F.html"},{"@type":"ListItem","position":43,"name":"梦见流星雨","url":"https://useai.us.ci/dream/%E6%B5%81%E6%98%9F%E9%9B%A8.html"},{"@type":"ListItem","position":44,"name":"梦见龙卷风","url":"https://useai.us.ci/dream/%E9%BE%99%E5%8D%B7%E9%A3%8E.html"},{"@type":"ListItem","position":45,"name":"梦见露水","url":"https://useai.us.ci/dream/%E9%9C%B2%E6%B0%B4.html"},{"@type":"ListItem","position":46,"name":"梦见满月","url":"https://useai.us.ci/dream/%E6%BB%A1%E6%9C%88.html"},{"@type":"ListItem","position":47,"name":"梦见梅雨","url":"https://useai.us.ci/dream/%E6%A2%85%E9%9B%A8.html"},{"@type":"ListItem","position":48,"name":"梦见煤","url":"https://useai.us.ci/dream/%E7%85%A4.html"},{"@type":"ListItem","position":49,"name":"梦见泥石流","url":"https://useai.us.ci/dream/%E6%B3%A5%E7%9F%B3%E6%B5%81.html"},{"@type":"ListItem","position":50,"name":"梦见泥潭","url":"https://useai.us.ci/dream/%E6%B3%A5%E6%BD%AD.html"}]},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"周公解梦","item":"https://useai.us.ci/"},{"@type":"ListItem","position":2,"name":"解梦大全","item":"https://useai.us.ci/dream/"},{"@type":"ListItem","position":3,"name":"天象自然类","item":"https://useai.us.ci/dream/category-nature.html"}]}]</script>
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"CollectionPage","name":"天象自然类梦象大全_周公解梦","description":"周公解梦天象自然类共收录101个梦象：梦见宝石、梦见暴雪、梦见冰、梦见冰雹、梦见冰川、梦见冰凌、梦见冰山、梦见彩虹等，逐象传统断语与心理学象征双线解读。","inLanguage":"zh-CN","dateModified":"2026-12-09","url":"https://useai.us.ci/dream/category-nature.html","mainEntity":{"@type":"ItemList","numberOfItems":101,"itemListElement":[{"@type":"ListItem","position":1,"name":"梦见宝石","url":"https://useai.us.ci/dream/%E5%AE%9D%E7%9F%B3.html"},{"@type":"ListItem","position":2,"name":"梦见暴雪","url":"https://useai.us.ci/dream/%E6%9A%B4%E9%9B%AA.html"},{"@type":"ListItem","position":3,"name":"梦见冰","url":"https://useai.us.ci/dream/%E5%86%B0.html"},{"@type":"ListItem","position":4,"name":"梦见冰雹","url":"https://useai.us.ci/dream/%E5%86%B0%E9%9B%B9.html"},{"@type":"ListItem","position":5,"name":"梦见冰川","url":"https://useai.us.ci/dream/%E5%86%B0%E5%B7%9D.html"},{"@type":"ListItem","position":6,"name":"梦见冰凌","url":"https://useai.us.ci/dream/%E5%86%B0%E5%87%8C.html"},{"@type":"ListItem","position":7,"name":"梦见冰山","url":"https://useai.us.ci/dream/%E5%86%B0%E5%B1%B1.html"},{"@type":"ListItem","position":8,"name":"梦见彩虹","url":"https://useai.us.ci/dream/%E5%BD%A9%E8%99%B9.html"},{"@type":"ListItem","position":9,"name":"梦见草原","url":"https://useai.us.ci/dream/%E8%8D%89%E5%8E%9F.html"},{"@type":"ListItem","position":10,"name":"梦见潮水","url":"https://useai.us.ci/dream/%E6%BD%AE%E6%B0%B4.html"},{"@type":"ListItem","position":11,"name":"梦见春","url":"https://useai.us.ci/dream/%E6%98%A5.html"},{"@type":"ListItem","position":12,"name":"梦见大地","url":"https://useai.us.ci/dream/%E5%A4%A7%E5%9C%B0.html"},{"@type":"ListItem","position":13,"name":"梦见岛屿","url":"https://useai.us.ci/dream/%E5%B2%9B%E5%B1%BF.html"},{"@type":"ListItem","position":14,"name":"梦见地震","url":"https://useai.us.ci/dream/%E5%9C%B0%E9%9C%87.html"},{"@type":"ListItem","position":15,"name":"梦见堤坝","url":"https://useai.us.ci/dream/%E5%A0%A4%E5%9D%9D.html"},{"@type":"ListItem","position":16,"name":"梦见冬","url":"https://useai.us.ci/dream/%E5%86%AC.html"},{"@type":"ListItem","position":17,"name":"梦见洞穴","url":"https://useai.us.ci/dream/%E6%B4%9E%E7%A9%B4.html"},{"@type":"ListItem","position":18,"name":"梦见风","url":"https://useai.us.ci/dream/%E9%A3%8E.html"},{"@type":"ListItem","position":19,"name":"梦见干旱","url":"https://useai.us.ci/dream/%E5%B9%B2%E6%97%B1.html"},{"@type":"ListItem","position":20,"name":"梦见港湾","url":"https://useai.us.ci/dream/%E6%B8%AF%E6%B9%BE.html"},{"@type":"ListItem","position":21,"name":"梦见光芒","url":"https://useai.us.ci/dream/%E5%85%89%E8%8A%92.html"},{"@type":"ListItem","position":22,"name":"梦见海","url":"https://useai.us.ci/dream/%E6%B5%B7.html"},{"@type":"ListItem","position":23,"name":"梦见海啸","url":"https://useai.us.ci/dream/%E6%B5%B7%E5%95%B8.html"},{"@type":"ListItem","position":24,"name":"梦见寒潮","url":"https://useai.us.ci/dream/%E5%AF%92%E6%BD%AE.html"},{"@type":"ListItem","position":25,"name":"梦见河","url":"https://useai.us.ci/dream/%E6%B2%B3.html"},{"@type":"ListItem","position":26,"name":"梦见河口","url":"https://useai.us.ci/dream/%E6%B2%B3%E5%8F%A3.html"},{"@type":"ListItem","position":27,"name":"梦见黑暗","url":"https://useai.us.ci/dream/%E9%BB%91%E6%9A%97.html"},{"@type":"ListItem","position":28,"name":"梦见洪水","url":"https://useai.us.ci/dream/%E6%B4%AA%E6%B0%B4.html"},{"@type":"ListItem","position":29,"name":"梦见湖","url":"https://useai.us.ci/dream/%E6%B9%96.html"},{"@type":"ListItem","position":30,"name":"梦见荒原","url":"https://useai.us.ci/dream/%E8%8D%92%E5%8E%9F.html"},{"@type":"ListItem","position":31,"name":"梦见黄金","url":"https://useai.us.ci/dream/%E9%BB%84%E9%87%91.html"},{"@type":"ListItem","position":32,"name":"梦见火","url":"https://useai.us.ci/dream/%E7%81%AB.html"},{"@type":"ListItem","position":33,"name":"梦见火山","url":"https://useai.us.ci/dream/%E7%81%AB%E5%B1%B1.html"},{"@type":"ListItem","position":34,"name":"梦见火灾","url":"https://useai.us.ci/dream/%E7%81%AB%E7%81%BE.html"},{"@type":"ListItem","position":35,"name":"梦见极光","url":"https://useai.us.ci/dream/%E6%9E%81%E5%85%89.html"},{"@type":"ListItem","position":36,"name":"梦见礁石","url":"https://useai.us.ci/dream/%E7%A4%81%E7%9F%B3.html"},{"@type":"ListItem","position":37,"name":"梦见井","url":"https://useai.us.ci/dream/%E4%BA%95.html"},{"@type":"ListItem","position":38,"name":"梦见空气","url":"https://useai.us.ci/dream/%E7%A9%BA%E6%B0%94.html"},{"@type":"ListItem","position":39,"name":"梦见矿石","url":"https://useai.us.ci/dream/%E7%9F%BF%E7%9F%B3.html"},{"@type":"ListItem","position":40,"name":"梦见雷","url":"https://useai.us.ci/dream/%E9%9B%B7.html"},{"@type":"ListItem","position":41,"name":"梦见雷电交加","url":"https://useai.us.ci/dream/%E9%9B%B7%E7%94%B5%E4%BA%A4%E5%8A%A0.html"},{"@type":"ListItem","position":42,"name":"梦见流星","url":"https://useai.us.ci/dream/%E6%B5%81%E6%98%9F.html"},{"@type":"ListItem","position":43,"name":"梦见流星雨","url":"https://useai.us.ci/dream/%E6%B5%81%E6%98%9F%E9%9B%A8.html"},{"@type":"ListItem","position":44,"name":"梦见龙卷风","url":"https://useai.us.ci/dream/%E9%BE%99%E5%8D%B7%E9%A3%8E.html"},{"@type":"ListItem","position":45,"name":"梦见露水","url":"https://useai.us.ci/dream/%E9%9C%B2%E6%B0%B4.html"},{"@type":"ListItem","position":46,"name":"梦见满月","url":"https://useai.us.ci/dream/%E6%BB%A1%E6%9C%88.html"},{"@type":"ListItem","position":47,"name":"梦见梅雨","url":"https://useai.us.ci/dream/%E6%A2%85%E9%9B%A8.html"},{"@type":"ListItem","position":48,"name":"梦见煤","url":"https://useai.us.ci/dream/%E7%85%A4.html"},{"@type":"ListItem","position":49,"name":"梦见泥石流","url":"https://useai.us.ci/dream/%E6%B3%A5%E7%9F%B3%E6%B5%81.html"},{"@type":"ListItem","position":50,"name":"梦见泥潭","url":"https://useai.us.ci/dream/%E6%B3%A5%E6%BD%AD.html"}]}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"周公解梦","item":"https://useai.us.ci/"},{"@type":"ListItem","position":2,"name":"解梦大全","item":"https://useai.us.ci/dream/"},{"@type":"ListItem","position":3,"name":"天象自然类","item":"https://useai.us.ci/dream/category-nature.html"}]}]</script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5633189368787002" crossorigin="anonymous"></script>
 <!-- 统计埋点占位（等站点 ID 下发后启用，勿填假 ID）：
   GA4: 将 G-XXXXXXXXXX 换成真实测量 ID 后取消注释，并同步在 _headers 的 CSP 中
@@ -66,113 +120,144 @@
   <h1>周公解梦</h1>
   <p class="tag">梦境详解 · 逐象拆解</p>
 </header>
-<main>
-<nav class="crumb"><a href="/">周公解梦</a> › <a href="/dream/">解梦大全</a> › 天象自然类</nav>
+<main id="top">
+<nav class="crumb" aria-label="面包屑"><ol><li><a href="/">周公解梦</a></li><li><a href="/dream/">解梦大全</a></li><li><span aria-current="page">天象自然类</span></li></ol></nav>
 <article class="card dream-page">
   <h1>天象自然类梦象大全</h1>
-  <p>梦书天象自然类共收录 101 个梦象。点开任意一项，看传统断语、心理象征与情境分述；想整段解梦，可回到<a href="/">在线解梦</a>把梦说完整。</p>
-  <ul class="cat-list">
-    <li><a href="/dream/%E5%AE%9D%E7%9F%B3.html"><span>梦见宝石</span><span class="g">大吉</span></a></li>
-    <li><a href="/dream/%E6%9A%B4%E9%9B%AA.html"><span>梦见暴雪</span><span class="g">凶</span></a></li>
-    <li><a href="/dream/%E5%86%B0.html"><span>梦见冰</span><span class="g">凶</span></a></li>
-    <li><a href="/dream/%E5%86%B0%E9%9B%B9.html"><span>梦见冰雹</span><span class="g">大凶</span></a></li>
-    <li><a href="/dream/%E5%86%B0%E5%B7%9D.html"><span>梦见冰川</span><span class="g">平</span></a></li>
-    <li><a href="/dream/%E5%86%B0%E5%87%8C.html"><span>梦见冰凌</span><span class="g">平</span></a></li>
-    <li><a href="/dream/%E5%86%B0%E5%B1%B1.html"><span>梦见冰山</span><span class="g">平</span></a></li>
-    <li><a href="/dream/%E5%BD%A9%E8%99%B9.html"><span>梦见彩虹</span><span class="g">大吉</span></a></li>
-    <li><a href="/dream/%E8%8D%89%E5%8E%9F.html"><span>梦见草原</span><span class="g">吉</span></a></li>
-    <li><a href="/dream/%E6%BD%AE%E6%B0%B4.html"><span>梦见潮水</span><span class="g">吉</span></a></li>
-    <li><a href="/dream/%E6%98%A5.html"><span>梦见春</span><span class="g">大吉</span></a></li>
-    <li><a href="/dream/%E5%A4%A7%E5%9C%B0.html"><span>梦见大地</span><span class="g">吉</span></a></li>
-    <li><a href="/dream/%E5%B2%9B%E5%B1%BF.html"><span>梦见岛屿</span><span class="g">平</span></a></li>
-    <li><a href="/dream/%E5%9C%B0%E9%9C%87.html"><span>梦见地震</span><span class="g">大凶</span></a></li>
-    <li><a href="/dream/%E5%A0%A4%E5%9D%9D.html"><span>梦见堤坝</span><span class="g">平</span></a></li>
-    <li><a href="/dream/%E5%86%AC.html"><span>梦见冬</span><span class="g">凶</span></a></li>
-    <li><a href="/dream/%E6%B4%9E%E7%A9%B4.html"><span>梦见洞穴</span><span class="g">平</span></a></li>
-    <li><a href="/dream/%E9%A3%8E.html"><span>梦见风</span><span class="g">平</span></a></li>
-    <li><a href="/dream/%E5%B9%B2%E6%97%B1.html"><span>梦见干旱</span><span class="g">凶</span></a></li>
-    <li><a href="/dream/%E6%B8%AF%E6%B9%BE.html"><span>梦见港湾</span><span class="g">大吉</span></a></li>
-    <li><a href="/dream/%E5%85%89%E8%8A%92.html"><span>梦见光芒</span><span class="g">大吉</span></a></li>
-    <li><a href="/dream/%E6%B5%B7.html"><span>梦见海</span><span class="g">吉</span></a></li>
-    <li><a href="/dream/%E6%B5%B7%E5%95%B8.html"><span>梦见海啸</span><span class="g">大凶</span></a></li>
-    <li><a href="/dream/%E5%AF%92%E6%BD%AE.html"><span>梦见寒潮</span><span class="g">凶</span></a></li>
-    <li><a href="/dream/%E6%B2%B3.html"><span>梦见河</span><span class="g">吉</span></a></li>
-    <li><a href="/dream/%E6%B2%B3%E5%8F%A3.html"><span>梦见河口</span><span class="g">吉</span></a></li>
-    <li><a href="/dream/%E9%BB%91%E6%9A%97.html"><span>梦见黑暗</span><span class="g">凶</span></a></li>
-    <li><a href="/dream/%E6%B4%AA%E6%B0%B4.html"><span>梦见洪水</span><span class="g">平</span></a></li>
-    <li><a href="/dream/%E6%B9%96.html"><span>梦见湖</span><span class="g">吉</span></a></li>
-    <li><a href="/dream/%E8%8D%92%E5%8E%9F.html"><span>梦见荒原</span><span class="g">凶</span></a></li>
-    <li><a href="/dream/%E9%BB%84%E9%87%91.html"><span>梦见黄金</span><span class="g">大吉</span></a></li>
-    <li><a href="/dream/%E7%81%AB.html"><span>梦见火</span><span class="g">大吉</span></a></li>
-    <li><a href="/dream/%E7%81%AB%E5%B1%B1.html"><span>梦见火山</span><span class="g">凶</span></a></li>
-    <li><a href="/dream/%E7%81%AB%E7%81%BE.html"><span>梦见火灾</span><span class="g">大凶</span></a></li>
-    <li><a href="/dream/%E6%9E%81%E5%85%89.html"><span>梦见极光</span><span class="g">大吉</span></a></li>
-    <li><a href="/dream/%E7%A4%81%E7%9F%B3.html"><span>梦见礁石</span><span class="g">凶</span></a></li>
-    <li><a href="/dream/%E4%BA%95.html"><span>梦见井</span><span class="g">平</span></a></li>
-    <li><a href="/dream/%E7%A9%BA%E6%B0%94.html"><span>梦见空气</span><span class="g">平</span></a></li>
-    <li><a href="/dream/%E7%9F%BF%E7%9F%B3.html"><span>梦见矿石</span><span class="g">吉</span></a></li>
-    <li><a href="/dream/%E9%9B%B7.html"><span>梦见雷</span><span class="g">吉</span></a></li>
-    <li><a href="/dream/%E9%9B%B7%E7%94%B5%E4%BA%A4%E5%8A%A0.html"><span>梦见雷电交加</span><span class="g">平</span></a></li>
-    <li><a href="/dream/%E6%B5%81%E6%98%9F.html"><span>梦见流星</span><span class="g">吉</span></a></li>
-    <li><a href="/dream/%E6%B5%81%E6%98%9F%E9%9B%A8.html"><span>梦见流星雨</span><span class="g">吉</span></a></li>
-    <li><a href="/dream/%E9%BE%99%E5%8D%B7%E9%A3%8E.html"><span>梦见龙卷风</span><span class="g">大凶</span></a></li>
-    <li><a href="/dream/%E9%9C%B2%E6%B0%B4.html"><span>梦见露水</span><span class="g">吉</span></a></li>
-    <li><a href="/dream/%E6%BB%A1%E6%9C%88.html"><span>梦见满月</span><span class="g">大吉</span></a></li>
-    <li><a href="/dream/%E6%A2%85%E9%9B%A8.html"><span>梦见梅雨</span><span class="g">平</span></a></li>
-    <li><a href="/dream/%E7%85%A4.html"><span>梦见煤</span><span class="g">平</span></a></li>
-    <li><a href="/dream/%E6%B3%A5%E7%9F%B3%E6%B5%81.html"><span>梦见泥石流</span><span class="g">大凶</span></a></li>
-    <li><a href="/dream/%E6%B3%A5%E6%BD%AD.html"><span>梦见泥潭</span><span class="g">凶</span></a></li>
-    <li><a href="/dream/%E6%B3%A5%E5%9C%9F.html"><span>梦见泥土</span><span class="g">平</span></a></li>
-    <li><a href="/dream/%E5%B9%B3%E5%8E%9F.html"><span>梦见平原</span><span class="g">吉</span></a></li>
-    <li><a href="/dream/%E7%80%91%E5%B8%83.html"><span>梦见瀑布</span><span class="g">吉</span></a></li>
-    <li><a href="/dream/%E6%99%B4%E5%A4%A9.html"><span>梦见晴天</span><span class="g">大吉</span></a></li>
-    <li><a href="/dream/%E4%B8%98%E9%99%B5.html"><span>梦见丘陵</span><span class="g">平</span></a></li>
-    <li><a href="/dream/%E7%A7%8B.html"><span>梦见秋</span><span class="g">平</span></a></li>
-    <li><a href="/dream/%E6%B3%89.html"><span>梦见泉</span><span class="g">大吉</span></a></li>
-    <li><a href="/dream/%E7%83%AD%E6%B5%AA.html"><span>梦见热浪</span><span class="g">平</span></a></li>
-    <li><a href="/dream/%E6%97%A5%E5%87%BA.html"><span>梦见日出</span><span class="g">大吉</span></a></li>
-    <li><a href="/dream/%E6%97%A5%E8%90%BD.html"><span>梦见日落</span><span class="g">平</span></a></li>
-    <li><a href="/dream/%E6%97%A5%E9%A3%9F.html"><span>梦见日食</span><span class="g">凶</span></a></li>
-    <li><a href="/dream/%E6%A3%AE%E6%9E%97.html"><span>梦见森林</span><span class="g">吉</span></a></li>
-    <li><a href="/dream/%E6%B2%99.html"><span>梦见沙</span><span class="g">平</span></a></li>
-    <li><a href="/dream/%E6%B2%99%E5%B0%98%E6%9A%B4.html"><span>梦见沙尘暴</span><span class="g">凶</span></a></li>
-    <li><a href="/dream/%E6%B2%99%E6%BC%A0.html"><span>梦见沙漠</span><span class="g">凶</span></a></li>
-    <li><a href="/dream/%E5%B1%B1.html"><span>梦见山</span><span class="g">吉</span></a></li>
-    <li><a href="/dream/%E5%B1%B1%E8%B0%B7.html"><span>梦见山谷</span><span class="g">平</span></a></li>
-    <li><a href="/dream/%E5%B1%B1%E5%9D%A1.html"><span>梦见山坡</span><span class="g">平</span></a></li>
-    <li><a href="/dream/%E7%8F%8A%E7%91%9A%E7%A4%81.html"><span>梦见珊瑚礁</span><span class="g">吉</span></a></li>
-    <li><a href="/dream/%E9%97%AA%E7%94%B5.html"><span>梦见闪电</span><span class="g">吉</span></a></li>
-    <li><a href="/dream/%E6%B7%B1%E6%B8%8A.html"><span>梦见深渊</span><span class="g">凶</span></a></li>
-    <li><a href="/dream/%E7%9F%B3%E5%A4%B4.html"><span>梦见石头</span><span class="g">平</span></a></li>
-    <li><a href="/dream/%E9%9C%9C.html"><span>梦见霜</span><span class="g">平</span></a></li>
-    <li><a href="/dream/%E6%B0%B4%E9%BE%99%E5%8D%B7.html"><span>梦见水龙卷</span><span class="g">大凶</span></a></li>
-    <li><a href="/dream/%E5%8F%B0%E9%A3%8E.html"><span>梦见台风</span><span class="g">凶</span></a></li>
-    <li><a href="/dream/%E5%A4%AA%E9%98%B3.html"><span>梦见太阳</span><span class="g">大吉</span></a></li>
-    <li><a href="/dream/%E5%A4%A9%E5%9D%91.html"><span>梦见天坑</span><span class="g">平</span></a></li>
-    <li><a href="/dream/%E5%A4%A9%E7%A9%BA.html"><span>梦见天空</span><span class="g">吉</span></a></li>
-    <li><a href="/dream/%E5%9C%9F%E5%9C%B0.html"><span>梦见土地</span><span class="g">吉</span></a></li>
-    <li><a href="/dream/%E4%B9%8C%E4%BA%91.html"><span>梦见乌云</span><span class="g">凶</span></a></li>
-    <li><a href="/dream/%E9%9B%BE.html"><span>梦见雾</span><span class="g">凶</span></a></li>
-    <li><a href="/dream/%E9%9B%BE%E5%87%87.html"><span>梦见雾凇</span><span class="g">吉</span></a></li>
-    <li><a href="/dream/%E6%BA%AA%E6%B5%81.html"><span>梦见溪流</span><span class="g">大吉</span></a></li>
-    <li><a href="/dream/%E5%B3%A1%E8%B0%B7.html"><span>梦见峡谷</span><span class="g">平</span></a></li>
-    <li><a href="/dream/%E5%A4%8F.html"><span>梦见夏</span><span class="g">吉</span></a></li>
-    <li><a href="/dream/%E6%98%9F%E6%98%9F.html"><span>梦见星星</span><span class="g">大吉</span></a></li>
-    <li><a href="/dream/%E6%98%9F%E5%BA%A7.html"><span>梦见星座</span><span class="g">平</span></a></li>
-    <li><a href="/dream/%E6%82%AC%E5%B4%96.html"><span>梦见悬崖</span><span class="g">凶</span></a></li>
-    <li><a href="/dream/%E9%9B%AA.html"><span>梦见雪</span><span class="g">吉</span></a></li>
-    <li><a href="/dream/%E9%9B%AA%E5%B4%A9.html"><span>梦见雪崩</span><span class="g">大凶</span></a></li>
-    <li><a href="/dream/%E7%83%9F%E9%9B%BE.html"><span>梦见烟雾</span><span class="g">凶</span></a></li>
-    <li><a href="/dream/%E9%98%B4%E5%A4%A9.html"><span>梦见阴天</span><span class="g">凶</span></a></li>
-    <li><a href="/dream/%E9%93%B6%E6%B2%B3.html"><span>梦见银河</span><span class="g">吉</span></a></li>
-    <li><a href="/dream/%E9%9B%A8.html"><span>梦见雨</span><span class="g">吉</span></a></li>
-    <li><a href="/dream/%E8%BF%9C%E6%9C%9B%E6%B5%B7%E5%B2%9B.html"><span>梦见远望海岛</span><span class="g">平</span></a></li>
-    <li><a href="/dream/%E6%9C%88%E4%BA%AE.html"><span>梦见月亮</span><span class="g">吉</span></a></li>
-    <li><a href="/dream/%E6%9C%88%E9%A3%9F.html"><span>梦见月食</span><span class="g">凶</span></a></li>
-    <li><a href="/dream/%E6%9C%88%E7%89%99.html"><span>梦见月牙</span><span class="g">平</span></a></li>
-    <li><a href="/dream/%E4%BA%91%E5%BD%A9.html"><span>梦见云彩</span><span class="g">吉</span></a></li>
-    <li><a href="/dream/%E9%99%A8%E7%9F%B3.html"><span>梦见陨石</span><span class="g">平</span></a></li>
-    <li><a href="/dream/%E6%B2%BC%E6%B3%BD.html"><span>梦见沼泽</span><span class="g">凶</span></a></li>
+  <p>梦书天象自然类共收录 101 个梦象（偏吉 42 象、平稳 29 象、偏凶 30 象）。点开任意一项，看传统断语、心理象征与情境分述；想整段解梦，可回到<a href="/">在线解梦</a>把梦说完整。</p>
+  <div class="dream-search" role="search">
+    <input type="search" data-dream-search placeholder="搜梦象，如 蛇、掉牙、考试" aria-label="搜索梦象" enterkeyhint="search">
+    <button type="button" data-dream-search-go>解梦</button>
+  </div>
+  <nav class="cat-tabs" aria-label="梦象分类">
+    <a href="/dream/category-animal.html">动物类</a>
+    <a href="/dream/category-person.html">人物类</a>
+    <a href="/dream/category-body.html">身体类</a>
+    <a href="/dream/category-nature.html" class="on" aria-current="page">天象自然类</a>
+    <a href="/dream/category-plant.html">植物类</a>
+    <a href="/dream/category-object.html">物品器物类</a>
+    <a href="/dream/category-place.html">场所建筑类</a>
+    <a href="/dream/category-action.html">行为动作类</a>
+    <a href="/dream/category-event.html">人生事件类</a>
+    <a href="/dream/category-emotion.html">情绪心绪类</a>
+    <a href="/dream/category-spirit.html">鬼神超自然类</a>
+    <a href="/dream/category-misc.html">其他类</a>
+  </nav>
+  <div class="grade-filter" role="group" aria-label="按民俗倾向筛选">
+    <button type="button" data-grade-filter="all" class="on">全部 101</button>
+    <button type="button" data-grade-filter="good">偏吉 42</button>
+    <button type="button" data-grade-filter="neu">平稳 29</button>
+    <button type="button" data-grade-filter="bad">偏凶 30</button>
+  </div>
+  <h2 id="grade-good">偏吉（42 象）</h2>
+  <ul class="cat-list" data-grade-group="good">
+    <li><a href="/dream/%E5%AE%9D%E7%9F%B3.html"><span>梦见宝石</span><span class="gpill g2">✦ 大吉</span></a></li>
+    <li><a href="/dream/%E5%BD%A9%E8%99%B9.html"><span>梦见彩虹</span><span class="gpill g2">✦ 大吉</span></a></li>
+    <li><a href="/dream/%E8%8D%89%E5%8E%9F.html"><span>梦见草原</span><span class="gpill g1">● 吉</span></a></li>
+    <li><a href="/dream/%E6%BD%AE%E6%B0%B4.html"><span>梦见潮水</span><span class="gpill g1">● 吉</span></a></li>
+    <li><a href="/dream/%E6%98%A5.html"><span>梦见春</span><span class="gpill g2">✦ 大吉</span></a></li>
+    <li><a href="/dream/%E5%A4%A7%E5%9C%B0.html"><span>梦见大地</span><span class="gpill g1">● 吉</span></a></li>
+    <li><a href="/dream/%E6%B8%AF%E6%B9%BE.html"><span>梦见港湾</span><span class="gpill g2">✦ 大吉</span></a></li>
+    <li><a href="/dream/%E5%85%89%E8%8A%92.html"><span>梦见光芒</span><span class="gpill g2">✦ 大吉</span></a></li>
+    <li><a href="/dream/%E6%B5%B7.html"><span>梦见海</span><span class="gpill g1">● 吉</span></a></li>
+    <li><a href="/dream/%E6%B2%B3.html"><span>梦见河</span><span class="gpill g1">● 吉</span></a></li>
+    <li><a href="/dream/%E6%B2%B3%E5%8F%A3.html"><span>梦见河口</span><span class="gpill g1">● 吉</span></a></li>
+    <li><a href="/dream/%E6%B9%96.html"><span>梦见湖</span><span class="gpill g1">● 吉</span></a></li>
+    <li><a href="/dream/%E9%BB%84%E9%87%91.html"><span>梦见黄金</span><span class="gpill g2">✦ 大吉</span></a></li>
+    <li><a href="/dream/%E7%81%AB.html"><span>梦见火</span><span class="gpill g2">✦ 大吉</span></a></li>
+    <li><a href="/dream/%E6%9E%81%E5%85%89.html"><span>梦见极光</span><span class="gpill g2">✦ 大吉</span></a></li>
+    <li><a href="/dream/%E7%9F%BF%E7%9F%B3.html"><span>梦见矿石</span><span class="gpill g1">● 吉</span></a></li>
+    <li><a href="/dream/%E9%9B%B7.html"><span>梦见雷</span><span class="gpill g1">● 吉</span></a></li>
+    <li><a href="/dream/%E6%B5%81%E6%98%9F.html"><span>梦见流星</span><span class="gpill g1">● 吉</span></a></li>
+    <li><a href="/dream/%E6%B5%81%E6%98%9F%E9%9B%A8.html"><span>梦见流星雨</span><span class="gpill g1">● 吉</span></a></li>
+    <li><a href="/dream/%E9%9C%B2%E6%B0%B4.html"><span>梦见露水</span><span class="gpill g1">● 吉</span></a></li>
+    <li><a href="/dream/%E6%BB%A1%E6%9C%88.html"><span>梦见满月</span><span class="gpill g2">✦ 大吉</span></a></li>
+    <li><a href="/dream/%E5%B9%B3%E5%8E%9F.html"><span>梦见平原</span><span class="gpill g1">● 吉</span></a></li>
+    <li><a href="/dream/%E7%80%91%E5%B8%83.html"><span>梦见瀑布</span><span class="gpill g1">● 吉</span></a></li>
+    <li><a href="/dream/%E6%99%B4%E5%A4%A9.html"><span>梦见晴天</span><span class="gpill g2">✦ 大吉</span></a></li>
+    <li><a href="/dream/%E6%B3%89.html"><span>梦见泉</span><span class="gpill g2">✦ 大吉</span></a></li>
+    <li><a href="/dream/%E6%97%A5%E5%87%BA.html"><span>梦见日出</span><span class="gpill g2">✦ 大吉</span></a></li>
+    <li><a href="/dream/%E6%A3%AE%E6%9E%97.html"><span>梦见森林</span><span class="gpill g1">● 吉</span></a></li>
+    <li><a href="/dream/%E5%B1%B1.html"><span>梦见山</span><span class="gpill g1">● 吉</span></a></li>
+    <li><a href="/dream/%E7%8F%8A%E7%91%9A%E7%A4%81.html"><span>梦见珊瑚礁</span><span class="gpill g1">● 吉</span></a></li>
+    <li><a href="/dream/%E9%97%AA%E7%94%B5.html"><span>梦见闪电</span><span class="gpill g1">● 吉</span></a></li>
+    <li><a href="/dream/%E5%A4%AA%E9%98%B3.html"><span>梦见太阳</span><span class="gpill g2">✦ 大吉</span></a></li>
+    <li><a href="/dream/%E5%A4%A9%E7%A9%BA.html"><span>梦见天空</span><span class="gpill g1">● 吉</span></a></li>
+    <li><a href="/dream/%E5%9C%9F%E5%9C%B0.html"><span>梦见土地</span><span class="gpill g1">● 吉</span></a></li>
+    <li><a href="/dream/%E9%9B%BE%E5%87%87.html"><span>梦见雾凇</span><span class="gpill g1">● 吉</span></a></li>
+    <li><a href="/dream/%E6%BA%AA%E6%B5%81.html"><span>梦见溪流</span><span class="gpill g2">✦ 大吉</span></a></li>
+    <li><a href="/dream/%E5%A4%8F.html"><span>梦见夏</span><span class="gpill g1">● 吉</span></a></li>
+    <li><a href="/dream/%E6%98%9F%E6%98%9F.html"><span>梦见星星</span><span class="gpill g2">✦ 大吉</span></a></li>
+    <li><a href="/dream/%E9%9B%AA.html"><span>梦见雪</span><span class="gpill g1">● 吉</span></a></li>
+    <li><a href="/dream/%E9%93%B6%E6%B2%B3.html"><span>梦见银河</span><span class="gpill g1">● 吉</span></a></li>
+    <li><a href="/dream/%E9%9B%A8.html"><span>梦见雨</span><span class="gpill g1">● 吉</span></a></li>
+    <li><a href="/dream/%E6%9C%88%E4%BA%AE.html"><span>梦见月亮</span><span class="gpill g1">● 吉</span></a></li>
+    <li><a href="/dream/%E4%BA%91%E5%BD%A9.html"><span>梦见云彩</span><span class="gpill g1">● 吉</span></a></li>
+  </ul>
+  <h2 id="grade-neu">平稳（29 象）</h2>
+  <ul class="cat-list" data-grade-group="neu">
+    <li><a href="/dream/%E5%86%B0%E5%B7%9D.html"><span>梦见冰川</span><span class="gpill g0">○ 平</span></a></li>
+    <li><a href="/dream/%E5%86%B0%E5%87%8C.html"><span>梦见冰凌</span><span class="gpill g0">○ 平</span></a></li>
+    <li><a href="/dream/%E5%86%B0%E5%B1%B1.html"><span>梦见冰山</span><span class="gpill g0">○ 平</span></a></li>
+    <li><a href="/dream/%E5%B2%9B%E5%B1%BF.html"><span>梦见岛屿</span><span class="gpill g0">○ 平</span></a></li>
+    <li><a href="/dream/%E5%A0%A4%E5%9D%9D.html"><span>梦见堤坝</span><span class="gpill g0">○ 平</span></a></li>
+    <li><a href="/dream/%E6%B4%9E%E7%A9%B4.html"><span>梦见洞穴</span><span class="gpill g0">○ 平</span></a></li>
+    <li><a href="/dream/%E9%A3%8E.html"><span>梦见风</span><span class="gpill g0">○ 平</span></a></li>
+    <li><a href="/dream/%E6%B4%AA%E6%B0%B4.html"><span>梦见洪水</span><span class="gpill g0">○ 平</span></a></li>
+    <li><a href="/dream/%E4%BA%95.html"><span>梦见井</span><span class="gpill g0">○ 平</span></a></li>
+    <li><a href="/dream/%E7%A9%BA%E6%B0%94.html"><span>梦见空气</span><span class="gpill g0">○ 平</span></a></li>
+    <li><a href="/dream/%E9%9B%B7%E7%94%B5%E4%BA%A4%E5%8A%A0.html"><span>梦见雷电交加</span><span class="gpill g0">○ 平</span></a></li>
+    <li><a href="/dream/%E6%A2%85%E9%9B%A8.html"><span>梦见梅雨</span><span class="gpill g0">○ 平</span></a></li>
+    <li><a href="/dream/%E7%85%A4.html"><span>梦见煤</span><span class="gpill g0">○ 平</span></a></li>
+    <li><a href="/dream/%E6%B3%A5%E5%9C%9F.html"><span>梦见泥土</span><span class="gpill g0">○ 平</span></a></li>
+    <li><a href="/dream/%E4%B8%98%E9%99%B5.html"><span>梦见丘陵</span><span class="gpill g0">○ 平</span></a></li>
+    <li><a href="/dream/%E7%A7%8B.html"><span>梦见秋</span><span class="gpill g0">○ 平</span></a></li>
+    <li><a href="/dream/%E7%83%AD%E6%B5%AA.html"><span>梦见热浪</span><span class="gpill g0">○ 平</span></a></li>
+    <li><a href="/dream/%E6%97%A5%E8%90%BD.html"><span>梦见日落</span><span class="gpill g0">○ 平</span></a></li>
+    <li><a href="/dream/%E6%B2%99.html"><span>梦见沙</span><span class="gpill g0">○ 平</span></a></li>
+    <li><a href="/dream/%E5%B1%B1%E8%B0%B7.html"><span>梦见山谷</span><span class="gpill g0">○ 平</span></a></li>
+    <li><a href="/dream/%E5%B1%B1%E5%9D%A1.html"><span>梦见山坡</span><span class="gpill g0">○ 平</span></a></li>
+    <li><a href="/dream/%E7%9F%B3%E5%A4%B4.html"><span>梦见石头</span><span class="gpill g0">○ 平</span></a></li>
+    <li><a href="/dream/%E9%9C%9C.html"><span>梦见霜</span><span class="gpill g0">○ 平</span></a></li>
+    <li><a href="/dream/%E5%A4%A9%E5%9D%91.html"><span>梦见天坑</span><span class="gpill g0">○ 平</span></a></li>
+    <li><a href="/dream/%E5%B3%A1%E8%B0%B7.html"><span>梦见峡谷</span><span class="gpill g0">○ 平</span></a></li>
+    <li><a href="/dream/%E6%98%9F%E5%BA%A7.html"><span>梦见星座</span><span class="gpill g0">○ 平</span></a></li>
+    <li><a href="/dream/%E8%BF%9C%E6%9C%9B%E6%B5%B7%E5%B2%9B.html"><span>梦见远望海岛</span><span class="gpill g0">○ 平</span></a></li>
+    <li><a href="/dream/%E6%9C%88%E7%89%99.html"><span>梦见月牙</span><span class="gpill g0">○ 平</span></a></li>
+    <li><a href="/dream/%E9%99%A8%E7%9F%B3.html"><span>梦见陨石</span><span class="gpill g0">○ 平</span></a></li>
+  </ul>
+  <h2 id="grade-bad">偏凶（30 象）</h2>
+  <ul class="cat-list" data-grade-group="bad">
+    <li><a href="/dream/%E6%9A%B4%E9%9B%AA.html"><span>梦见暴雪</span><span class="gpill gm1">▲ 凶</span></a></li>
+    <li><a href="/dream/%E5%86%B0.html"><span>梦见冰</span><span class="gpill gm1">▲ 凶</span></a></li>
+    <li><a href="/dream/%E5%86%B0%E9%9B%B9.html"><span>梦见冰雹</span><span class="gpill gm2">✖ 大凶</span></a></li>
+    <li><a href="/dream/%E5%9C%B0%E9%9C%87.html"><span>梦见地震</span><span class="gpill gm2">✖ 大凶</span></a></li>
+    <li><a href="/dream/%E5%86%AC.html"><span>梦见冬</span><span class="gpill gm1">▲ 凶</span></a></li>
+    <li><a href="/dream/%E5%B9%B2%E6%97%B1.html"><span>梦见干旱</span><span class="gpill gm1">▲ 凶</span></a></li>
+    <li><a href="/dream/%E6%B5%B7%E5%95%B8.html"><span>梦见海啸</span><span class="gpill gm2">✖ 大凶</span></a></li>
+    <li><a href="/dream/%E5%AF%92%E6%BD%AE.html"><span>梦见寒潮</span><span class="gpill gm1">▲ 凶</span></a></li>
+    <li><a href="/dream/%E9%BB%91%E6%9A%97.html"><span>梦见黑暗</span><span class="gpill gm1">▲ 凶</span></a></li>
+    <li><a href="/dream/%E8%8D%92%E5%8E%9F.html"><span>梦见荒原</span><span class="gpill gm1">▲ 凶</span></a></li>
+    <li><a href="/dream/%E7%81%AB%E5%B1%B1.html"><span>梦见火山</span><span class="gpill gm1">▲ 凶</span></a></li>
+    <li><a href="/dream/%E7%81%AB%E7%81%BE.html"><span>梦见火灾</span><span class="gpill gm2">✖ 大凶</span></a></li>
+    <li><a href="/dream/%E7%A4%81%E7%9F%B3.html"><span>梦见礁石</span><span class="gpill gm1">▲ 凶</span></a></li>
+    <li><a href="/dream/%E9%BE%99%E5%8D%B7%E9%A3%8E.html"><span>梦见龙卷风</span><span class="gpill gm2">✖ 大凶</span></a></li>
+    <li><a href="/dream/%E6%B3%A5%E7%9F%B3%E6%B5%81.html"><span>梦见泥石流</span><span class="gpill gm2">✖ 大凶</span></a></li>
+    <li><a href="/dream/%E6%B3%A5%E6%BD%AD.html"><span>梦见泥潭</span><span class="gpill gm1">▲ 凶</span></a></li>
+    <li><a href="/dream/%E6%97%A5%E9%A3%9F.html"><span>梦见日食</span><span class="gpill gm1">▲ 凶</span></a></li>
+    <li><a href="/dream/%E6%B2%99%E5%B0%98%E6%9A%B4.html"><span>梦见沙尘暴</span><span class="gpill gm1">▲ 凶</span></a></li>
+    <li><a href="/dream/%E6%B2%99%E6%BC%A0.html"><span>梦见沙漠</span><span class="gpill gm1">▲ 凶</span></a></li>
+    <li><a href="/dream/%E6%B7%B1%E6%B8%8A.html"><span>梦见深渊</span><span class="gpill gm1">▲ 凶</span></a></li>
+    <li><a href="/dream/%E6%B0%B4%E9%BE%99%E5%8D%B7.html"><span>梦见水龙卷</span><span class="gpill gm2">✖ 大凶</span></a></li>
+    <li><a href="/dream/%E5%8F%B0%E9%A3%8E.html"><span>梦见台风</span><span class="gpill gm1">▲ 凶</span></a></li>
+    <li><a href="/dream/%E4%B9%8C%E4%BA%91.html"><span>梦见乌云</span><span class="gpill gm1">▲ 凶</span></a></li>
+    <li><a href="/dream/%E9%9B%BE.html"><span>梦见雾</span><span class="gpill gm1">▲ 凶</span></a></li>
+    <li><a href="/dream/%E6%82%AC%E5%B4%96.html"><span>梦见悬崖</span><span class="gpill gm1">▲ 凶</span></a></li>
+    <li><a href="/dream/%E9%9B%AA%E5%B4%A9.html"><span>梦见雪崩</span><span class="gpill gm2">✖ 大凶</span></a></li>
+    <li><a href="/dream/%E7%83%9F%E9%9B%BE.html"><span>梦见烟雾</span><span class="gpill gm1">▲ 凶</span></a></li>
+    <li><a href="/dream/%E9%98%B4%E5%A4%A9.html"><span>梦见阴天</span><span class="gpill gm1">▲ 凶</span></a></li>
+    <li><a href="/dream/%E6%9C%88%E9%A3%9F.html"><span>梦见月食</span><span class="gpill gm1">▲ 凶</span></a></li>
+    <li><a href="/dream/%E6%B2%BC%E6%B3%BD.html"><span>梦见沼泽</span><span class="gpill gm1">▲ 凶</span></a></li>
   </ul>
   <h2>其他分类</h2>
   <div class="rel-grid">
@@ -190,6 +275,8 @@
   </div>
 </article>
 </main>
+<a class="to-top" href="#top" aria-label="回到顶部">↑</a>
+<script src="/js/dream-nav.js" defer></script>
 <footer>
   <p>本站内容为传统民俗解梦说法与心理学象征理论的<b>文化娱乐参考</b>，不构成任何医学、心理、投资、法律或人生决策建议。</p>
   <p>梦是大脑整理记忆与情绪的方式，它提示状态，不预告命运——真正决定走向的是你醒着时做的事。</p>
