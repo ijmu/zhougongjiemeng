@@ -28,6 +28,14 @@ for (const k of samples) {
     ['文化娱乐参考', '合规声明'],
     ['/?q=', 'AI 入口'],
     ['统计埋点占位', '统计占位'],
+    ['class="verdict-card"', '首屏结论卡'],
+    ['class="toc"', '吸顶目录'],
+    ['id="scenarios"', '情境锚点'],
+    ['id="related"', '相关锚点'],
+    ['rel-cards', '相关梦象卡片'],
+    ['aria-label="面包屑"', '语义面包屑'],
+    ['data-dream-search', '搜索入口'],
+    ['民俗倾向', '吉凶民俗口径'],
   ];
   const miss = checks.filter(([s]) => !h.includes(s)).map(([, n]) => n);
   const relCount = (h.match(/href="\/dream\/%/g) || []).length;
@@ -70,9 +78,10 @@ else ok(`内链全量 ${linkTotal} 条无断链（覆盖 ${pagesToCheck.length} 
 const sm = readFileSync(join(WEB, 'sitemap.xml'), 'utf8');
 const locs = [...sm.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]);
 const dreamFiles = readdirSync(DREAM).filter(f => f.endsWith('.html')).length;
-const expected = 1 + dreamFiles; /* 首页 + dream 全部页 */
-if (locs.length !== expected) bad(`sitemap ${locs.length} 条 ≠ 期望 ${expected}（首页1 + dream ${dreamFiles}）`);
-else ok(`sitemap ${locs.length} 条 = 首页 1 + dream 页 ${dreamFiles}`);
+const staticPages = ['about.html', 'privacy.html', 'contact.html'].filter(f => existsSync(join(WEB, f))).length;
+const expected = 1 + dreamFiles + staticPages; /* 首页 + dream 全部页 + 合规静态页 */
+if (locs.length !== expected) bad(`sitemap ${locs.length} 条 ≠ 期望 ${expected}（首页1 + dream ${dreamFiles} + 静态 ${staticPages}）`);
+else ok(`sitemap ${locs.length} 条 = 首页 1 + dream 页 ${dreamFiles} + 静态页 ${staticPages}`);
 const smBroken = locs.filter(u => !resolves(u.replace('https://useai.us.ci', '') || '/'));
 if (smBroken.length) bad(`sitemap 指向不存在页面 ${smBroken.length} 条: ${smBroken.slice(0, 5).join(', ')}`);
 else ok('sitemap 全部 URL 可达');

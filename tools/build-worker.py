@@ -78,7 +78,7 @@ def collect():
 
 def inline_hashes(html):
     out = []
-    for m in re.finditer(r'<script(?![^>]*\bsrc=)[^>]*>(.*?)</script>', html, re.S | re.I):
+    for m in re.finditer(r'<script(?![^>]*\bsrc=)(?![^>]*type="application/ld\+json")[^>]*>(.*?)</script>', html, re.S | re.I):
         h = hashlib.sha256(m.group(1).encode('utf-8')).digest()
         out.append('sha256-' + base64.b64encode(h).decode())
     return out
